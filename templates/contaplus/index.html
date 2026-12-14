@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContaPlus — Contabilidad para tu negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e40af;--blue2:#eff4ff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--green:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;transition:.2s}
+.btn:hover{background:#1a3696}
+.btn--o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn--o:hover{background:var(--blue2)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:8px}
+.logo i{font-style:normal;width:32px;height:32px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center}
+header nav{display:flex;gap:28px;color:var(--muted);font-weight:500}
+@media(max-width:820px){header nav{display:none}}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:90px 0}
+.hero small{color:var(--blue);font-weight:600}
+.hero h1{font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.02em;margin:14px 0 18px}
+.hero p{color:var(--muted);font-size:1.1rem;margin-bottom:30px;max-width:480px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.checks{display:flex;gap:20px;margin-top:28px;color:var(--muted);font-size:.9rem;flex-wrap:wrap}
+.checks span::before{content:"✓ ";color:var(--green);font-weight:700}
+.panel{border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 30px 60px -30px rgba(15,23,42,.25);background:#fff}
+.panel h4{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);font-weight:500;margin-bottom:14px}
+.panel h4 b{color:var(--green)}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.row:last-child{border:0}
+.row span:last-child{font-weight:600}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:999px;background:#dcfce7;color:var(--green);font-weight:600;margin-left:8px}
+.bar{height:8px;background:var(--blue2);border-radius:99px;margin:18px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:78%;background:var(--blue);border-radius:99px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:60px 0}}
+section{padding:90px 0}
+.alt{background:#f8fafc;border-block:1px solid var(--line)}
+.sh{max-width:620px;margin-bottom:50px}
+.sh small{color:var(--blue);font-weight:600}
+.sh h2{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:8px 0}
+.sh p{color:var(--muted)}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px}
+.svc em{font-style:normal;width:44px;height:44px;border-radius:10px;background:var(--blue2);display:grid;place-items:center;font-size:1.3rem;margin-bottom:16px}
+.svc h3{font-size:1.1rem;margin-bottom:6px}
+.svc p{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.svcs{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{border:1px solid var(--line);border-radius:14px;padding:30px;display:flex;flex-direction:column;gap:16px;background:#fff}
+.plan.pop{border:2px solid var(--blue)}
+.plan .p{font-size:2.4rem;font-weight:700}
+.plan .p small{font-size:.95rem;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;display:grid;gap:8px;color:var(--muted);font-size:.95rem}
+.plan li::before{content:"✓  ";color:var(--green);font-weight:700}
+.plan .btn{justify-content:center;margin-top:auto}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps div::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.steps p{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.logos{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;color:#94a3b8;font-weight:700;font-size:1.3rem}
+.tst{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.tst>div{border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff}
+.tst b{display:block;margin-top:14px}
+.tst span{color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.tst{grid-template-columns:1fr}}
+.cta{background:linear-gradient(90deg,rgba(15,23,42,.96) 40%,rgba(15,23,42,.72)),url(img/oficina.jpg) center/cover;color:#fff;border-radius:20px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15}
+.cta p{color:#94a3b8;margin-top:10px}
+.cta form{display:grid;gap:10px}
+.cta input,.cta select{min-height:50px;border-radius:8px;border:0;padding:0 14px;font:inherit;font-size:16px}
+.cta button{border:0;cursor:pointer;justify-content:center;font:inherit;font-weight:600}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:34px 22px}}
+footer{padding:40px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:90px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero-vis{position:relative;padding-top:190px}.hero-vis>img{position:absolute;top:0;right:0;width:84%;height:380px;object-fit:cover;border-radius:18px}.hero-vis .panel{position:relative;width:88%}.who{display:flex;gap:12px;align-items:center;margin-top:16px}.who img{width:46px;height:46px;border-radius:50%;object-fit:cover}.tst .who b{margin:0}.proc-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:50px}.proc-head .sh{margin:0}.proc-head img{width:100%;height:240px;object-fit:cover;border-radius:14px}@media(max-width:860px){.proc-head{grid-template-columns:1fr}.hero-vis .panel{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#"><i>+</i>ContaPlus</a>
+<nav><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#proceso">Proceso</a></nav>
+<a class="btn" href="#diagnostico">Diagnóstico gratis</a></div></header>
+
+<section class="hero" style="padding:0"><div class="wrap">
+<div><small>Contadores públicos certificados</small>
+<h1>Tu contabilidad al día, sin estrés y sin multas</h1>
+<p>Nos encargamos de tus impuestos, nómina y facturación para que tú te enfoques en hacer crecer tu negocio.</p>
+<div class="btns"><a class="btn" href="#diagnostico">Agenda tu diagnóstico →</a><a class="btn btn--o" href="#planes">Ver planes</a></div>
+<div class="checks"><span>Personas físicas y morales</span><span>RESICO</span><span>Atención por WhatsApp</span></div></div>
+<div class="hero-vis"><img src="img/hero.jpg" alt="Contador revisando documentos"><div class="panel">
+<h4>Resumen fiscal · Noviembre <b>● Al corriente</b></h4>
+<div class="row"><span>Declaración mensual</span><span>Presentada<span class="tag">✓</span></span></div>
+<div class="row"><span>Facturas emitidas</span><span>148</span></div>
+<div class="row"><span>IVA a favor</span><span>$12,430</span></div>
+<div class="row"><span>Nómina timbrada</span><span>12 empleados<span class="tag">✓</span></span></div>
+<div class="bar"><i></i></div><small style="color:var(--muted)">Avance de cierre anual: 78 %</small></div>
+</div></div></section>
+
+<section class="alt" id="servicios"><div class="wrap">
+<div class="sh"><small>Servicios</small><h2>Todo lo fiscal y contable, en un solo lugar</h2></div>
+<div class="svcs">
+<div class="svc"><em>📊</em><h3>Contabilidad mensual</h3><p>Registros, estados financieros y conciliaciones.</p></div>
+<div class="svc"><em>🧾</em><h3>Declaraciones</h3><p>Mensuales, anuales e informativas ante el SAT.</p></div>
+<div class="svc"><em>👥</em><h3>Nómina e IMSS</h3><p>Cálculo, timbrado y altas/bajas de personal.</p></div>
+<div class="svc"><em>🏢</em><h3>Alta de empresa</h3><p>Constitución, RFC y e.firma.</p></div>
+<div class="svc"><em>🛡️</em><h3>Defensa fiscal</h3><p>Respuesta a requerimientos y auditorías.</p></div>
+<div class="svc"><em>📈</em><h3>Asesoría financiera</h3><p>Flujo de efectivo, costos y planeación.</p></div>
+</div></div></section>
+
+<section id="planes"><div class="wrap">
+<div class="sh"><small>Planes</small><h2>Precios fijos mensuales, sin sorpresas</h2></div>
+<div class="plans">
+<div class="plan"><h3>Emprendedor</h3><div class="p">$990<small>/mes</small></div><ul><li>Persona física / RESICO</li><li>Hasta 30 facturas</li><li>Declaraciones mensuales</li></ul><a class="btn btn--o" href="#diagnostico">Elegir</a></div>
+<div class="plan pop"><h3>Negocio</h3><div class="p">$2,490<small>/mes</small></div><ul><li>Persona moral</li><li>Hasta 150 facturas</li><li>Nómina hasta 10 empleados</li><li>Estados financieros</li></ul><a class="btn" href="#diagnostico">Elegir</a></div>
+<div class="plan"><h3>Empresa</h3><div class="p">A medida</div><ul><li>Volumen alto</li><li>Nómina ilimitada</li><li>Contador dedicado</li></ul><a class="btn btn--o" href="#diagnostico">Cotizar</a></div>
+</div></div></section>
+
+<section class="alt" id="proceso"><div class="wrap">
+<div class="proc-head"><div class="sh"><small>Proceso</small><h2>Empezar es muy sencillo</h2><p>En menos de una semana tu contabilidad queda en buenas manos.</p></div><img src="img/graficas.jpg" alt="" loading="lazy"></div>
+<div class="steps">
+<div><h3>Diagnóstico</h3><p>Revisamos tu situación fiscal actual sin costo.</p></div>
+<div><h3>Propuesta</h3><p>Te damos un plan y precio fijo.</p></div>
+<div><h3>Regularización</h3><p>Ponemos al corriente lo pendiente.</p></div>
+<div><h3>Tranquilidad</h3><p>Reportes mensuales y atención directa.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="logos"><span>Grupo Arce</span><span>Textiles Mar</span><span>Logix</span><span>Panadería Sol</span><span>Medica+</span></div>
+<div class="tst">
+<div><p>“Teníamos 2 años atrasados con el SAT. En 3 meses estábamos al corriente.”</p><div class="who"><img src="img/t1.jpg" alt=""><div><b>Roberto Arce</b><span>Director, Grupo Arce</span></div></div></div>
+<div><p>“Respuestas rápidas por WhatsApp y cero sorpresas en los pagos. 100 % recomendados.”</p><div class="who"><img src="img/t2.jpg" alt=""><div><b>Lucía Mar</b><span>Dueña, Textiles Mar</span></div></div></div>
+</div></div></section>
+
+<div class="wrap" id="diagnostico"><div class="cta">
+<div><h2>Diagnóstico fiscal gratuito</h2><p>Descubre si estás pagando de más o si tienes riesgos con el SAT. Sin compromiso.</p></div>
+<form onsubmit="event.preventDefault();alert('¡Gracias! Te contactamos hoy mismo.')">
+<input placeholder="Nombre" required><input type="tel" placeholder="Teléfono" required>
+<select><option>Persona física</option><option>Persona moral</option><option>Aún no me doy de alta</option></select>
+<button class="btn">Solicitar diagnóstico</button></form></div></div>
+
+<footer><div class="wrap"><span>© ContaPlus Contadores</span><span>Guadalajara, Jal. · (33) 3000 1234</span></div></footer>
+<!-- kit:start — mejoras comunes (menú móvil, animaciones, WhatsApp). Cambia el número en KIT_WA. -->
+<style>
+html,body{overflow-x:clip}
+.kit-rv{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)!important}
+.kit-rv.kit-in{opacity:1;translate:0 0}
+.kit-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.kit-wa:hover{transform:scale(1.08)}
+.kit-wa svg{width:30px;height:30px;fill:#fff}
+.kit-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:kitPulse 2.4s infinite}
+@keyframes kitPulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.kit-burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;position:relative;z-index:102;padding:0;flex:none}
+.kit-burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.3s;border-radius:2px}
+.kit-open .kit-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.kit-open .kit-burger span:nth-child(2){opacity:0}
+.kit-open .kit-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.kit-menu{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:1.5rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
+.kit-menu a{opacity:0;translate:0 12px;transition:.4s}
+.kit-open .kit-menu{opacity:1;pointer-events:auto}
+.kit-open .kit-menu a{opacity:1;translate:0 0}
+.kit-open{overflow:hidden}
+@media(max-width:860px){.kit-burger{display:block}}
+@media(max-width:560px){.kit-hide-sm{display:none!important}}
+@media(prefers-reduced-motion:reduce){.kit-rv{opacity:1;translate:none;transition:none!important}.kit-wa::after{animation:none}}
+</style>
+<script>
+(() => {
+  const KIT_WA = "5210000000000"; // ← número de WhatsApp del negocio
+  const d = document, b = d.body;
+
+  // Botón flotante de WhatsApp
+  const wa = d.createElement("a");
+  wa.className = "kit-wa"; wa.href = "https://wa.me/" + KIT_WA; wa.target = "_blank"; wa.rel = "noopener"; wa.ariaLabel = "WhatsApp";
+  wa.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  b.appendChild(wa);
+
+  // Menú móvil
+  const seen = new Set();
+  const links = [...d.querySelectorAll('header a[href^="#"], body > nav a[href^="#"]')].filter(a => {
+    const h = a.getAttribute("href");
+    if (h === "#" || a.matches(".btn, .logo, .logo *") || seen.has(h)) return false;
+    seen.add(h); return true;
+  });
+  if (links.length) {
+    const bar = links[0].closest(".wrap") || links[0].closest("header, nav");
+    const cta = [...bar.querySelectorAll("a.btn")].pop();
+    const st = getComputedStyle(b);
+    const menu = d.createElement("div");
+    menu.className = "kit-menu";
+    menu.style.background = st.backgroundColor === "rgba(0, 0, 0, 0)" ? "#fff" : st.backgroundColor;
+    menu.style.color = st.color;
+    links.forEach((a, i) => { const c = d.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; c.style.transitionDelay = (i * 50 + 80) + "ms"; menu.appendChild(c); });
+    if (cta) { const c = cta.cloneNode(true); c.style.transitionDelay = (links.length * 50 + 80) + "ms"; menu.appendChild(c); cta.classList.add("kit-hide-sm"); }
+    const btn = d.createElement("button");
+    btn.className = "kit-burger"; btn.ariaLabel = "Abrir menú";
+    btn.innerHTML = "<span></span><span></span><span></span>";
+    bar.appendChild(btn);
+    b.appendChild(menu);
+    const toggle = (on) => { b.classList.toggle("kit-open", on); btn.style.color = on ? st.color : ""; btn.style.position = on ? "fixed" : ""; btn.style.right = on ? "20px" : ""; btn.style.top = on ? "20px" : ""; };
+    btn.addEventListener("click", () => toggle(!b.classList.contains("kit-open")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+  }
+
+  // Animaciones al hacer scroll (solo lo que está fuera de la pantalla al cargar)
+  if (!("IntersectionObserver" in window)) return;
+  const targets = [];
+  d.querySelectorAll("section *").forEach((el) => {
+    const p = el.parentElement;
+    if (el.closest("form, .kit-menu, table, svg") || el.parentElement.closest("[data-kit]")) return;
+    if (getComputedStyle(p).display.includes("grid") && p.children.length > 1) { el.dataset.kit = ""; targets.push(el); }
+  });
+  d.querySelectorAll("section .wrap > *").forEach((el) => {
+    if (el.closest("[data-kit]") || el.querySelector("[data-kit]")) return;
+    el.dataset.kit = ""; targets.push(el);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("kit-in"); io.unobserve(e.target);
+    setTimeout(() => { e.target.classList.remove("kit-rv", "kit-in"); e.target.style.transitionDelay = ""; }, 1600);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const pending = [];
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+    const sib = [...el.parentElement.children].filter((s) => s.hasAttribute("data-kit"));
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + "ms";
+    el.classList.add("kit-rv"); io.observe(el); pending.push(el);
+  });
+  // Respaldo: si el observador no se dispara (saltos con #ancla, iframes), revisa al hacer scroll
+  let tick = 0;
+  const check = () => { tick = 0; pending.forEach((el) => {
+    if (el.classList.contains("kit-rv") && !el.classList.contains("kit-in") && el.getBoundingClientRect().top < innerHeight) {
+      el.classList.add("kit-in"); io.unobserve(el);
+      setTimeout(() => { el.classList.remove("kit-rv", "kit-in"); el.style.transitionDelay = ""; }, 1600);
+    } }); };
+  addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
+  addEventListener("hashchange", () => setTimeout(check, 50));
+  setTimeout(check, 400);
+})();
+</script>
+<!-- kit:end -->
+</body>
+</html>

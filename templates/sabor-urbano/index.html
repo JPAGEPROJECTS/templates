@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabor Urbano — Cocina de autor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0d0b;--bg2:#171411;--gold:#c8a165;--cream:#f4ede1;--muted:#a59a88}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Jost,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.serif{font-family:"Cormorant Garamond",serif;font-weight:500}
+.kicker{color:var(--gold);letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;font-weight:400}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 30px;border:1px solid var(--gold);color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;transition:.25s}
+.btn:hover,.btn--fill{background:var(--gold);color:var(--bg)}
+nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:90px}
+.logo{font-size:1.7rem;letter-spacing:.05em}
+.logo em{color:var(--gold)}
+nav ul{display:flex;gap:36px;list-style:none;font-size:.85rem;letter-spacing:.15em;text-transform:uppercase}
+nav ul a:hover{color:var(--gold)}
+@media(max-width:820px){nav ul{display:none}}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;background:
+ radial-gradient(ellipse at 50% 120%,rgba(200,161,101,.35),transparent 60%),
+ radial-gradient(circle at 20% 30%,rgba(120,60,20,.35),transparent 40%),
+ radial-gradient(circle at 85% 20%,rgba(80,30,10,.4),transparent 45%),linear-gradient(180deg,rgba(15,13,11,.72),rgba(15,13,11,.5) 45%,var(--bg)),url(img/hero.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(244,237,225,.025) 120px 121px)}
+.hero__in{position:relative;z-index:1;padding:120px 0 80px}
+.hero h1{font-size:clamp(3rem,10vw,7.5rem);line-height:.95;margin:22px 0}
+.hero h1 i{color:var(--gold)}
+.hero p{max-width:520px;margin:0 auto 40px;color:var(--muted);font-size:1.1rem}
+.hero .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.divider{width:1px;height:70px;background:linear-gradient(var(--gold),transparent);margin:60px auto 0}
+section{padding:120px 0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about__img{aspect-ratio:4/5;background:linear-gradient(160deg,#3a2414,#120c08 70%);position:relative;border:1px solid rgba(200,161,101,.25)}
+.about__img::before{content:"";position:absolute;inset:24px;border:1px solid rgba(200,161,101,.35)}
+.about__img span{position:absolute;bottom:40px;left:40px;font-size:4rem;color:var(--gold);line-height:1}
+.about h2,.sec-title{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.05;margin:16px 0 24px}
+.about p{color:var(--muted);margin-bottom:18px}
+.sign{font-size:1.8rem;font-style:italic;color:var(--gold)}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:40px}}
+.menu{background:var(--bg2)}
+.center{text-align:center}
+.menu__grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 80px;margin-top:60px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:22px 0;border-bottom:1px dashed rgba(200,161,101,.25)}
+.dish h3{font-size:1.6rem}
+.dish .price{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold)}
+.dish p{grid-column:1/-1;color:var(--muted);font-size:.92rem}
+@media(max-width:820px){.menu__grid{grid-template-columns:1fr}}
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px}
+.exp div{background:var(--bg2);padding:48px 36px;text-align:center}
+.exp b{display:block;font-size:3.2rem;color:var(--gold);font-family:"Cormorant Garamond",serif;font-weight:500}
+.exp span{color:var(--muted);letter-spacing:.15em;text-transform:uppercase;font-size:.75rem}
+@media(max-width:700px){.exp{grid-template-columns:1fr}}
+.quote{max-width:820px;margin:0 auto;text-align:center}
+.quote blockquote{font-size:clamp(1.7rem,3.5vw,2.6rem);line-height:1.3;font-style:italic}
+.quote cite{display:block;margin-top:28px;color:var(--gold);font-style:normal;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem}
+.stars{color:var(--gold);letter-spacing:.3em;margin-bottom:24px}
+.reserve{background:linear-gradient(rgba(15,13,11,.8),rgba(15,13,11,.93)),url(img/terraza.jpg) center/cover;border-block:1px solid rgba(200,161,101,.2)}
+.reserve__grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+input,select{width:100%;min-height:52px;background:transparent;border:1px solid rgba(244,237,225,.2);color:var(--cream);padding:0 16px;font:inherit;font-size:16px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+select option{background:var(--bg)}
+@media(max-width:820px){.reserve__grid{grid-template-columns:1fr}}
+footer{padding:60px 0 40px;text-align:center;color:var(--muted);font-size:.9rem}
+footer .logo{display:block;margin-bottom:16px;color:var(--cream)}
+.info{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin:30px 0}
+.info b{display:block;color:var(--gold);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;margin-bottom:6px}
+.about__img{overflow:hidden}.about__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}.about__img::before,.about__img span{z-index:1}.dishes{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:70px}.dishes figure{position:relative;overflow:hidden;height:440px;margin:0}.dishes img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.dishes figure:hover img{transform:scale(1.06)}.dishes figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 20px;background:linear-gradient(transparent,rgba(15,13,11,.92));font-size:1.5rem}@media(max-width:820px){.dishes{grid-template-columns:1fr}.dishes figure{height:280px}}.av{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 16px;border:2px solid var(--gold)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#" class="logo serif">Sabor <em>Urbano</em></a>
+<ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#menu">Menú</a></li><li><a href="#reservar">Reservar</a></li></ul>
+<a href="#reservar" class="btn">Reservar</a></div></nav>
+
+<header class="hero"><div class="hero__in wrap">
+<p class="kicker">Cocina de autor · Desde 2012</p>
+<h1 class="serif">El arte de <i>saborear</i> la ciudad</h1>
+<p>Ingredientes de temporada, fuego lento y una carta que cambia con las estaciones.</p>
+<div class="btns"><a href="#reservar" class="btn btn--fill">Reservar mesa</a><a href="#menu" class="btn">Ver menú</a></div>
+<div class="divider"></div></div></header>
+
+<section id="nosotros"><div class="wrap about">
+<div class="about__img"><img src="img/chef.jpg" alt="Chef preparando un platillo" loading="lazy"><span class="serif">“</span></div>
+<div><p class="kicker">Nuestra historia</p>
+<h2 class="serif">Una cocina honesta, hecha con tiempo</h2>
+<p>Nacimos en el corazón de la ciudad con una idea sencilla: cocinar como en casa, pero con la técnica de los grandes. Cada plato se construye desde el mercado local.</p>
+<p>Nuestro chef combina recetas tradicionales con un toque contemporáneo que sorprende sin perder la esencia.</p>
+<p class="sign serif">— Chef Andrés Molina</p></div></div></section>
+
+<section class="menu" id="menu"><div class="wrap">
+<div class="center"><p class="kicker">La carta</p><h2 class="sec-title serif">Selección del chef</h2></div>
+<div class="menu__grid">
+<div class="dish"><h3 class="serif">Tartar de res añejada</h3><span class="price">$280</span><p>Yema curada, alcaparras fritas, pan de masa madre.</p></div>
+<div class="dish"><h3 class="serif">Pulpo a las brasas</h3><span class="price">$340</span><p>Puré de papa ahumada, chorizo artesanal, aceite de páprika.</p></div>
+<div class="dish"><h3 class="serif">Risotto de hongos</h3><span class="price">$295</span><p>Hongos silvestres, parmesano 24 meses, trufa negra.</p></div>
+<div class="dish"><h3 class="serif">Rib eye 400 g</h3><span class="price">$590</span><p>Madurado 28 días, chimichurri de la casa, vegetales al carbón.</p></div>
+<div class="dish"><h3 class="serif">Pesca del día</h3><span class="price">$360</span><p>Mantequilla de cítricos, hinojo rostizado, beurre blanc.</p></div>
+<div class="dish"><h3 class="serif">Fondant de chocolate</h3><span class="price">$165</span><p>Cacao 70 %, helado de vainilla de Papantla, sal de mar.</p></div>
+</div>
+<div class="dishes"><figure><img src="img/d1.jpg" alt="" loading="lazy"><figcaption class="serif">Menú degustación</figcaption></figure><figure><img src="img/d2.jpg" alt="" loading="lazy"><figcaption class="serif">Costilla glaseada</figcaption></figure><figure><img src="img/d3.jpg" alt="" loading="lazy"><figcaption class="serif">Para compartir</figcaption></figure></div>
+<div class="exp"><div><b>12</b><span>Años de historia</span></div><div><b>4.9</b><span>En Google</span></div><div><b>+300</b><span>Etiquetas de vino</span></div></div>
+</div></section>
+
+<section><div class="wrap quote">
+<div class="stars">★★★★★</div>
+<blockquote class="serif">“Una de las mejores experiencias gastronómicas de la ciudad. El servicio, el vino y el pulpo: impecables.”</blockquote>
+<cite><img class="av" src="img/cliente.jpg" alt="">María Fernanda R. · Reseña en Google</cite></div></section>
+
+<section class="reserve" id="reservar"><div class="wrap reserve__grid">
+<div><p class="kicker">Reservaciones</p><h2 class="sec-title serif">Tu mesa te está esperando</h2>
+<p style="color:var(--muted)">Para grupos de más de 8 personas o eventos privados, escríbenos por WhatsApp.</p></div>
+<form onsubmit="event.preventDefault();alert('¡Gracias! Te confirmaremos tu reserva.')">
+<input placeholder="Nombre" required><input placeholder="Teléfono" type="tel" required>
+<input type="date" required><select><option>2 personas</option><option>3 personas</option><option>4 personas</option><option>5+ personas</option></select>
+<select class="full"><option>19:00</option><option>20:00</option><option>21:00</option><option>22:00</option></select>
+<button class="btn btn--fill full" style="justify-content:center;cursor:pointer;background:var(--gold);font:inherit;letter-spacing:.2em">Confirmar reserva</button>
+</form></div></section>
+
+<footer><div class="wrap">
+<a href="#" class="logo serif">Sabor <em style="color:var(--gold)">Urbano</em></a>
+<div class="info"><div><b>Dirección</b>Av. Reforma 123, Centro</div><div><b>Horario</b>Mar–Dom · 13:00–23:00</div><div><b>Teléfono</b>(55) 1234 5678</div></div>
+<p>© Sabor Urbano. Todos los derechos reservados.</p></div></footer>
+<!-- kit:start — mejoras comunes (menú móvil, animaciones, WhatsApp). Cambia el número en KIT_WA. -->
+<style>
+html,body{overflow-x:clip}
+.kit-rv{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)!important}
+.kit-rv.kit-in{opacity:1;translate:0 0}
+.kit-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.kit-wa:hover{transform:scale(1.08)}
+.kit-wa svg{width:30px;height:30px;fill:#fff}
+.kit-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:kitPulse 2.4s infinite}
+@keyframes kitPulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.kit-burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;position:relative;z-index:102;padding:0;flex:none}
+.kit-burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.3s;border-radius:2px}
+.kit-open .kit-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.kit-open .kit-burger span:nth-child(2){opacity:0}
+.kit-open .kit-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.kit-menu{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:1.5rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
+.kit-menu a{opacity:0;translate:0 12px;transition:.4s}
+.kit-open .kit-menu{opacity:1;pointer-events:auto}
+.kit-open .kit-menu a{opacity:1;translate:0 0}
+.kit-open{overflow:hidden}
+@media(max-width:860px){.kit-burger{display:block}}
+@media(max-width:560px){.kit-hide-sm{display:none!important}}
+@media(prefers-reduced-motion:reduce){.kit-rv{opacity:1;translate:none;transition:none!important}.kit-wa::after{animation:none}}
+</style>
+<script>
+(() => {
+  const KIT_WA = "5210000000000"; // ← número de WhatsApp del negocio
+  const d = document, b = d.body;
+
+  // Botón flotante de WhatsApp
+  const wa = d.createElement("a");
+  wa.className = "kit-wa"; wa.href = "https://wa.me/" + KIT_WA; wa.target = "_blank"; wa.rel = "noopener"; wa.ariaLabel = "WhatsApp";
+  wa.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  b.appendChild(wa);
+
+  // Menú móvil
+  const seen = new Set();
+  const links = [...d.querySelectorAll('header a[href^="#"], body > nav a[href^="#"]')].filter(a => {
+    const h = a.getAttribute("href");
+    if (h === "#" || a.matches(".btn, .logo, .logo *") || seen.has(h)) return false;
+    seen.add(h); return true;
+  });
+  if (links.length) {
+    const bar = links[0].closest(".wrap") || links[0].closest("header, nav");
+    const cta = [...bar.querySelectorAll("a.btn")].pop();
+    const st = getComputedStyle(b);
+    const menu = d.createElement("div");
+    menu.className = "kit-menu";
+    menu.style.background = st.backgroundColor === "rgba(0, 0, 0, 0)" ? "#fff" : st.backgroundColor;
+    menu.style.color = st.color;
+    links.forEach((a, i) => { const c = d.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; c.style.transitionDelay = (i * 50 + 80) + "ms"; menu.appendChild(c); });
+    if (cta) { const c = cta.cloneNode(true); c.style.transitionDelay = (links.length * 50 + 80) + "ms"; menu.appendChild(c); cta.classList.add("kit-hide-sm"); }
+    const btn = d.createElement("button");
+    btn.className = "kit-burger"; btn.ariaLabel = "Abrir menú";
+    btn.innerHTML = "<span></span><span></span><span></span>";
+    bar.appendChild(btn);
+    b.appendChild(menu);
+    const toggle = (on) => { b.classList.toggle("kit-open", on); btn.style.color = on ? st.color : ""; btn.style.position = on ? "fixed" : ""; btn.style.right = on ? "20px" : ""; btn.style.top = on ? "20px" : ""; };
+    btn.addEventListener("click", () => toggle(!b.classList.contains("kit-open")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+  }
+
+  // Animaciones al hacer scroll (solo lo que está fuera de la pantalla al cargar)
+  if (!("IntersectionObserver" in window)) return;
+  const targets = [];
+  d.querySelectorAll("section *").forEach((el) => {
+    const p = el.parentElement;
+    if (el.closest("form, .kit-menu, table, svg") || el.parentElement.closest("[data-kit]")) return;
+    if (getComputedStyle(p).display.includes("grid") && p.children.length > 1) { el.dataset.kit = ""; targets.push(el); }
+  });
+  d.querySelectorAll("section .wrap > *").forEach((el) => {
+    if (el.closest("[data-kit]") || el.querySelector("[data-kit]")) return;
+    el.dataset.kit = ""; targets.push(el);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("kit-in"); io.unobserve(e.target);
+    setTimeout(() => { e.target.classList.remove("kit-rv", "kit-in"); e.target.style.transitionDelay = ""; }, 1600);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const pending = [];
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+    const sib = [...el.parentElement.children].filter((s) => s.hasAttribute("data-kit"));
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + "ms";
+    el.classList.add("kit-rv"); io.observe(el); pending.push(el);
+  });
+  // Respaldo: si el observador no se dispara (saltos con #ancla, iframes), revisa al hacer scroll
+  let tick = 0;
+  const check = () => { tick = 0; pending.forEach((el) => {
+    if (el.classList.contains("kit-rv") && !el.classList.contains("kit-in") && el.getBoundingClientRect().top < innerHeight) {
+      el.classList.add("kit-in"); io.unobserve(el);
+      setTimeout(() => { el.classList.remove("kit-rv", "kit-in"); el.style.transitionDelay = ""; }, 1600);
+    } }); };
+  addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
+  addEventListener("hashchange", () => setTimeout(check, 50));
+  setTimeout(check, 400);
+})();
+</script>
+<!-- kit:end -->
+</body>
+</html>

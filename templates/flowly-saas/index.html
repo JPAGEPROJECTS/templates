@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowly — Automatiza tu negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b1a;--card:#13132a;--line:#24244a;--violet:#7c5cff;--cyan:#22d3ee;--muted:#9a9ac0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Inter,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3,.g{font-family:"Space Grotesk",sans-serif;letter-spacing:-.03em}
+.grad{background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;background:#fff;color:var(--bg);font-weight:600;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--violet)}
+.btn--ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(11,11,26,.7);border-bottom:1px solid var(--line)}
+header .wrap{height:70px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:1.35rem;display:flex;gap:8px;align-items:center}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--violet),var(--cyan))}
+header ul{display:flex;gap:28px;list-style:none;color:var(--muted);font-size:.95rem}
+@media(max-width:860px){header ul{display:none}}
+.hero{padding:100px 0 60px;text-align:center;position:relative}
+.hero::before{content:"";position:absolute;inset:-100px 0 auto;height:700px;background:radial-gradient(500px 300px at 50% 30%,rgba(124,92,255,.35),transparent 70%),radial-gradient(400px 260px at 70% 50%,rgba(34,211,238,.18),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.ann{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:6px 14px 6px 6px;font-size:.85rem;color:var(--muted)}
+.ann b{background:var(--violet);color:#fff;border-radius:999px;padding:2px 10px;font-weight:600}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;margin:24px auto 20px;max-width:900px}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:580px;margin:0 auto 34px}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{color:var(--muted);font-size:.85rem;margin-top:16px}
+.mock{margin:70px auto 0;max-width:1000px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#17173a,#0f0f24);padding:14px;box-shadow:0 50px 120px -40px rgba(124,92,255,.6)}
+.mock__bar{display:flex;gap:6px;padding:4px 6px 14px}
+.mock__bar i{width:11px;height:11px;border-radius:50%;background:#3a3a66}
+.mock__body{display:grid;grid-template-columns:200px 1fr;gap:14px;min-height:380px}
+.side{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.side span{height:12px;border-radius:6px;background:#26264a}
+.side span:first-child{background:linear-gradient(90deg,var(--violet),transparent)}
+.main{display:grid;grid-template-rows:auto 1fr;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpi{background:var(--card);border-radius:12px;padding:16px;text-align:left}
+.kpi small{color:var(--muted);font-size:.75rem}
+.kpi b{display:block;font-family:"Space Grotesk";font-size:1.6rem}
+.kpi em{color:#4ade80;font-style:normal;font-size:.8rem}
+.chart{background:var(--card);border-radius:12px;padding:20px;display:flex;align-items:flex-end;gap:10px}
+.chart i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--violet),rgba(124,92,255,.15))}
+@media(max-width:700px){.mock__body{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:1fr 1fr}.kpi:last-child{display:none}}
+.logos{padding:60px 0;text-align:center;color:var(--muted);font-size:.85rem}
+.logos div{display:flex;justify-content:center;gap:clamp(24px,6vw,70px);flex-wrap:wrap;margin-top:22px;font-family:"Space Grotesk";font-weight:700;font-size:1.35rem;color:#5c5c88}
+section{padding:100px 0}
+.sh{text-align:center;max-width:640px;margin:0 auto 60px}
+.sh small{color:var(--cyan);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+.sh h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;margin:12px 0}
+.sh p{color:var(--muted)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:16px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.b em{position:absolute;top:24px;left:28px;font-style:normal;font-size:1.6rem}
+.b h3{font-size:1.3rem;margin-bottom:6px}
+.b p{color:var(--muted);font-size:.93rem}
+.b.w{grid-column:span 2;background:linear-gradient(135deg,rgba(124,92,255,.25),var(--card) 60%)}
+.b.t{grid-row:span 2;background:linear-gradient(180deg,rgba(19,19,42,.1),var(--card) 68%),url(img/trabajo.jpg) center top/cover}
+@media(max-width:860px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.b{min-height:200px}.b.w,.b.t{grid-column:auto;grid-row:auto}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.how div{border-left:2px solid var(--line);padding-left:24px}
+.how b{font-family:"Space Grotesk";font-size:3rem;line-height:1}
+.how h3{margin:12px 0 6px}
+.how p{color:var(--muted)}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.pc.pop{background:linear-gradient(180deg,#24205a,var(--card));border-color:var(--violet);box-shadow:0 30px 80px -40px var(--violet)}
+.pc .p{font-family:"Space Grotesk";font-size:3rem;font-weight:700}
+.pc .p small{font-size:1rem;color:var(--muted);font-weight:400}
+.pc ul{list-style:none;display:grid;gap:10px;color:#cfcfe8;font-size:.95rem}
+.pc li::before{content:"✓  ";color:var(--cyan)}
+.pc .btn{justify-content:center}
+@media(max-width:900px){.pricing{grid-template-columns:1fr}}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--cyan);font-size:1.3rem}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px}
+.cta{border-radius:28px;padding:80px 30px;text-align:center;background:radial-gradient(500px 240px at 50% 0%,rgba(124,92,255,.5),transparent),var(--card);border:1px solid var(--line)}
+.cta h2{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin-bottom:16px}
+.cta p{color:var(--muted);margin-bottom:30px}
+footer{padding:50px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:100px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.proof{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:18px;color:#cfcfe8;font-size:.9rem}.proof span{display:flex}.proof img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);margin-left:-10px}.proof img:first-child{margin:0}.story{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px}.story>img{width:100%;height:100%;min-height:380px;object-fit:cover;border-radius:20px}.story .quote{font-family:'Space Grotesk';font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;font-weight:500}.who{display:flex;gap:14px;align-items:center;margin-top:26px}.who img{width:52px;height:52px;border-radius:50%;object-fit:cover}.who span{display:block;color:var(--muted);font-size:.9rem}.mini{display:flex;gap:40px;margin-top:30px}.mini b{font-family:'Space Grotesk';font-size:2.6rem;display:block;line-height:1}.mini span{color:var(--muted);font-size:.9rem}@media(max-width:860px){.story{grid-template-columns:1fr;padding:16px}.story>img{min-height:240px}.story>div{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#"><i></i>Flowly</a>
+<ul><li><a href="#funciones">Funciones</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#precios">Precios</a></li><li><a href="#faq">FAQ</a></li></ul>
+<a class="btn" href="#precios">Empieza gratis</a></div></header>
+
+<section class="hero"><div class="wrap">
+<span class="ann"><b>Nuevo</b> Automatizaciones con IA ya disponibles →</span>
+<h1>Tu negocio en <span class="grad">piloto automático</span></h1>
+<p>Flowly conecta tus herramientas, automatiza tareas repetitivas y te da métricas en tiempo real. Sin programar.</p>
+<div class="btns"><a class="btn" href="#precios">Prueba 14 días gratis</a><a class="btn btn--ghost" href="#como">▶ Ver demo</a></div>
+<p class="note">Sin tarjeta de crédito · Cancela cuando quieras</p>
+<div class="proof"><span><img src="img/u1.jpg" alt=""><img src="img/u2.jpg" alt=""><img src="img/u3.jpg" alt=""></span>★★★★★ 4.9 de más de 2,000 equipos</div>
+<div class="mock"><div class="mock__bar"><i></i><i></i><i></i></div>
+<div class="mock__body"><div class="side"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="main"><div class="kpis"><div class="kpi"><small>Ingresos</small><b>$48.2k</b><em>▲ 12.4%</em></div><div class="kpi"><small>Tareas automatizadas</small><b>12,480</b><em>▲ 31%</em></div><div class="kpi"><small>Horas ahorradas</small><b>326 h</b><em>▲ 8%</em></div></div>
+<div class="chart"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:65%"></i><i style="height:58%"></i><i style="height:75%"></i><i style="height:70%"></i><i style="height:88%"></i><i style="height:80%"></i><i style="height:96%"></i></div></div></div></div>
+</div></section>
+
+<div class="logos wrap">Más de 2,000 equipos confían en Flowly<div><span>Nébula</span><span>Kora</span><span>Vértice</span><span>Orbit</span><span>Lumen</span></div></div>
+
+<section id="funciones"><div class="wrap">
+<div class="sh"><small>Funciones</small><h2>Todo lo que necesitas, en un solo lugar</h2><p>Deja de saltar entre 10 apps. Flowly lo centraliza todo.</p></div>
+<div class="bento">
+<div class="b w"><em>⚡</em><h3>Automatizaciones sin código</h3><p>Arrastra, suelta y conecta más de 300 apps en minutos.</p></div>
+<div class="b t"><em>🤖</em><h3>Asistente con IA</h3><p>Describe lo que quieres en lenguaje natural y Flowly crea el flujo por ti. Aprende de tu operación y sugiere mejoras.</p></div>
+<div class="b"><em>📊</em><h3>Reportes en vivo</h3><p>Dashboards que se actualizan solos.</p></div>
+<div class="b"><em>🔒</em><h3>Seguridad empresarial</h3><p>Cifrado, SSO y respaldos diarios.</p></div>
+</div></div></section>
+
+<section id="como" style="padding-top:0"><div class="wrap">
+<div class="sh"><small>Cómo funciona</small><h2>Listo en 3 pasos</h2></div>
+<div class="how">
+<div><b class="grad">01</b><h3>Conecta</h3><p>Vincula tus apps con un clic: correo, CRM, pagos y más.</p></div>
+<div><b class="grad">02</b><h3>Automatiza</h3><p>Elige una plantilla o crea tu flujo con IA.</p></div>
+<div><b class="grad">03</b><h3>Crece</h3><p>Mide resultados y escala sin contratar más personal.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap story"><img src="img/equipo.jpg" alt="Equipo usando Flowly" loading="lazy"><div><p class="quote">“Con Flowly automatizamos la facturación y el seguimiento de clientes. Recuperamos más de 30 horas al mes.”</p><div class="who"><img src="img/u1.jpg" alt=""><div><b>Camila Rojas</b><span>COO, Nébula</span></div></div><div class="mini"><div><b class="grad">-62%</b><span>tiempo operativo</span></div><div><b class="grad">3x</b><span>más leads atendidos</span></div></div></div></div></section>
+<section id="precios" style="padding-top:0"><div class="wrap">
+<div class="sh"><small>Precios</small><h2>Planes simples y transparentes</h2></div>
+<div class="pricing">
+<div class="pc"><h3>Starter</h3><div class="p">$0<small>/mes</small></div><ul><li>500 tareas/mes</li><li>5 automatizaciones</li><li>Soporte por correo</li></ul><a class="btn btn--ghost" href="#">Comenzar</a></div>
+<div class="pc pop"><h3>Pro</h3><div class="p">$29<small>/mes</small></div><ul><li>20,000 tareas/mes</li><li>Automatizaciones ilimitadas</li><li>Asistente IA</li><li>Soporte prioritario</li></ul><a class="btn" href="#">Probar 14 días</a></div>
+<div class="pc"><h3>Empresa</h3><div class="p">A medida</div><ul><li>Tareas ilimitadas</li><li>SSO y auditoría</li><li>Gerente de cuenta</li></ul><a class="btn btn--ghost" href="#">Hablar con ventas</a></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+<div class="sh"><small>FAQ</small><h2>Preguntas frecuentes</h2></div>
+<div class="faq">
+<details open><summary>¿Necesito saber programar?</summary><p>No. Flowly está diseñado para que cualquier persona pueda crear automatizaciones con bloques visuales o con IA.</p></details>
+<details><summary>¿Puedo cancelar en cualquier momento?</summary><p>Sí, sin penalizaciones. Tu plan sigue activo hasta el final del periodo pagado.</p></details>
+<details><summary>¿Mis datos están seguros?</summary><p>Usamos cifrado AES-256, servidores certificados y respaldos diarios.</p></details>
+<details><summary>¿Ofrecen descuentos anuales?</summary><p>Sí, al pagar anualmente obtienes 2 meses gratis.</p></details>
+</div></div></section>
+
+<div class="wrap"><div class="cta"><h2>Empieza a ahorrar horas <span class="grad">desde hoy</span></h2><p>Únete a más de 2,000 equipos que ya trabajan en flujo.</p><a class="btn" href="#precios">Crear cuenta gratis</a></div></div>
+
+<footer><div class="wrap"><a class="logo" href="#"><i></i>Flowly</a><span>Privacidad · Términos · Contacto</span><span>© Flowly Inc.</span></div></footer>
+<!-- kit:start — mejoras comunes (menú móvil, animaciones, WhatsApp). Cambia el número en KIT_WA. -->
+<style>
+html,body{overflow-x:clip}
+.kit-rv{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)!important}
+.kit-rv.kit-in{opacity:1;translate:0 0}
+.kit-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.kit-wa:hover{transform:scale(1.08)}
+.kit-wa svg{width:30px;height:30px;fill:#fff}
+.kit-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:kitPulse 2.4s infinite}
+@keyframes kitPulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.kit-burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;position:relative;z-index:102;padding:0;flex:none}
+.kit-burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.3s;border-radius:2px}
+.kit-open .kit-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.kit-open .kit-burger span:nth-child(2){opacity:0}
+.kit-open .kit-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.kit-menu{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:1.5rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
+.kit-menu a{opacity:0;translate:0 12px;transition:.4s}
+.kit-open .kit-menu{opacity:1;pointer-events:auto}
+.kit-open .kit-menu a{opacity:1;translate:0 0}
+.kit-open{overflow:hidden}
+@media(max-width:860px){.kit-burger{display:block}}
+@media(max-width:560px){.kit-hide-sm{display:none!important}}
+@media(prefers-reduced-motion:reduce){.kit-rv{opacity:1;translate:none;transition:none!important}.kit-wa::after{animation:none}}
+</style>
+<script>
+(() => {
+  const KIT_WA = "5210000000000"; // ← número de WhatsApp del negocio
+  const d = document, b = d.body;
+
+  // Botón flotante de WhatsApp
+  const wa = d.createElement("a");
+  wa.className = "kit-wa"; wa.href = "https://wa.me/" + KIT_WA; wa.target = "_blank"; wa.rel = "noopener"; wa.ariaLabel = "WhatsApp";
+  wa.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  b.appendChild(wa);
+
+  // Menú móvil
+  const seen = new Set();
+  const links = [...d.querySelectorAll('header a[href^="#"], body > nav a[href^="#"]')].filter(a => {
+    const h = a.getAttribute("href");
+    if (h === "#" || a.matches(".btn, .logo, .logo *") || seen.has(h)) return false;
+    seen.add(h); return true;
+  });
+  if (links.length) {
+    const bar = links[0].closest(".wrap") || links[0].closest("header, nav");
+    const cta = [...bar.querySelectorAll("a.btn")].pop();
+    const st = getComputedStyle(b);
+    const menu = d.createElement("div");
+    menu.className = "kit-menu";
+    menu.style.background = st.backgroundColor === "rgba(0, 0, 0, 0)" ? "#fff" : st.backgroundColor;
+    menu.style.color = st.color;
+    links.forEach((a, i) => { const c = d.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; c.style.transitionDelay = (i * 50 + 80) + "ms"; menu.appendChild(c); });
+    if (cta) { const c = cta.cloneNode(true); c.style.transitionDelay = (links.length * 50 + 80) + "ms"; menu.appendChild(c); cta.classList.add("kit-hide-sm"); }
+    const btn = d.createElement("button");
+    btn.className = "kit-burger"; btn.ariaLabel = "Abrir menú";
+    btn.innerHTML = "<span></span><span></span><span></span>";
+    bar.appendChild(btn);
+    b.appendChild(menu);
+    const toggle = (on) => { b.classList.toggle("kit-open", on); btn.style.color = on ? st.color : ""; btn.style.position = on ? "fixed" : ""; btn.style.right = on ? "20px" : ""; btn.style.top = on ? "20px" : ""; };
+    btn.addEventListener("click", () => toggle(!b.classList.contains("kit-open")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+  }
+
+  // Animaciones al hacer scroll (solo lo que está fuera de la pantalla al cargar)
+  if (!("IntersectionObserver" in window)) return;
+  const targets = [];
+  d.querySelectorAll("section *").forEach((el) => {
+    const p = el.parentElement;
+    if (el.closest("form, .kit-menu, table, svg") || el.parentElement.closest("[data-kit]")) return;
+    if (getComputedStyle(p).display.includes("grid") && p.children.length > 1) { el.dataset.kit = ""; targets.push(el); }
+  });
+  d.querySelectorAll("section .wrap > *").forEach((el) => {
+    if (el.closest("[data-kit]") || el.querySelector("[data-kit]")) return;
+    el.dataset.kit = ""; targets.push(el);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("kit-in"); io.unobserve(e.target);
+    setTimeout(() => { e.target.classList.remove("kit-rv", "kit-in"); e.target.style.transitionDelay = ""; }, 1600);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const pending = [];
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+    const sib = [...el.parentElement.children].filter((s) => s.hasAttribute("data-kit"));
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + "ms";
+    el.classList.add("kit-rv"); io.observe(el); pending.push(el);
+  });
+  // Respaldo: si el observador no se dispara (saltos con #ancla, iframes), revisa al hacer scroll
+  let tick = 0;
+  const check = () => { tick = 0; pending.forEach((el) => {
+    if (el.classList.contains("kit-rv") && !el.classList.contains("kit-in") && el.getBoundingClientRect().top < innerHeight) {
+      el.classList.add("kit-in"); io.unobserve(el);
+      setTimeout(() => { el.classList.remove("kit-rv", "kit-in"); el.style.transitionDelay = ""; }, 1600);
+    } }); };
+  addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
+  addEventListener("hashchange", () => setTimeout(check, 50));
+  setTimeout(check, 400);
+})();
+</script>
+<!-- kit:end -->
+</body>
+</html>

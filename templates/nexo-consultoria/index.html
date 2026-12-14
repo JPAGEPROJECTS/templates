@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexo — Consultoría Organizacional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--ink:#12302d;--ink2:#1b4541;--accent:#e2774a;--soft:#e8efe9;--muted:#5f6f6c;--line:#dfe3dd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;transition:.2s}
+.btn:hover{background:var(--ink2)}
+.btn--a{background:var(--accent)}
+.btn--a:hover{background:#cf6539}
+.btn--o{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn--o:hover{background:var(--ink);color:#fff}
+header{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem}
+.logo svg{width:32px;height:32px}
+header nav{display:flex;gap:30px;color:var(--muted);font-weight:500}
+header nav a:hover{color:var(--ink)}
+@media(max-width:900px){header nav{display:none}}
+
+.hero{padding:90px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;font-weight:600;color:var(--ink2);background:var(--soft);padding:6px 14px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero h1{font-size:clamp(2.8rem,6.5vw,5.4rem);line-height:1;margin:24px 0}
+.hero h1 em{color:var(--accent)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:34px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.chart{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 40px 80px -40px rgba(18,48,45,.35)}
+.chart h4{font-size:.85rem;color:var(--muted);font-weight:500;margin-bottom:22px;display:flex;justify-content:space-between}
+.org{display:grid;gap:18px;justify-items:center}
+.node{background:var(--soft);border-radius:12px;padding:10px 16px;font-size:.85rem;font-weight:600;text-align:center;min-width:110px}
+.node.top{background:var(--ink);color:#fff}
+.lvl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.lvl::before{content:"";position:absolute;top:-10px;left:15%;right:15%;height:1px;background:var(--line)}
+.node.ok{background:#fff;border:1px dashed var(--accent);color:var(--accent)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.kpi{background:var(--bg);border-radius:14px;padding:14px}
+.kpi small{color:var(--muted);font-size:.78rem}
+.kpi b{display:block;font-size:1.5rem}
+.kpi em{font-style:normal;color:#2f8f5b;font-size:.8rem;font-weight:600}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+.trust{border-block:1px solid var(--line);padding:26px 0}
+.trust .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;color:var(--muted);font-weight:600}
+.trust span:first-child{font-weight:500;font-size:.9rem}
+
+section{padding:110px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.sh small{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.sh h2{font-size:clamp(2.2rem,4.8vw,3.6rem);line-height:1.05;margin-top:10px}
+.sh p{color:var(--muted);font-size:1.05rem}
+@media(max-width:860px){.sh{grid-template-columns:1fr;gap:14px}}
+
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.pain b{display:block;font-size:1.05rem;margin-bottom:6px}
+.pain p{color:var(--muted);font-size:.95rem}
+.pain div::before{content:"✕";display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fbe5dc;color:var(--accent);font-weight:700;margin-bottom:14px}
+@media(max-width:860px){.pain{grid-template-columns:1fr}}
+
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px;transition:.25s}
+.svc:hover{border-color:var(--ink);transform:translateY(-4px)}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.5rem}
+.svc h3{font-size:1.3rem}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc ul{list-style:none;display:grid;gap:6px;font-size:.9rem;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.svc li::before{content:"→ ";color:var(--accent)}
+.svc.feat{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc.feat p{color:#a9c1bc}
+.svc.feat .ic{background:var(--ink2)}
+.svc.feat ul{border-color:rgba(255,255,255,.15)}
+@media(max-width:960px){.svcs{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.svcs{grid-template-columns:1fr}}
+
+.dark{background:var(--ink);color:#fff;border-radius:40px;margin:0 20px}
+.dark .sh p{color:#a9c1bc}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
+.step b{font-family:"Instrument Serif";font-weight:400;font-size:3.4rem;color:var(--accent);line-height:1}
+.step h3{margin:12px 0 6px;font-size:1.15rem}
+.step p{color:#a9c1bc;font-size:.95rem}
+.step span{display:inline-block;margin-top:12px;font-size:.8rem;background:rgba(255,255,255,.08);padding:4px 10px;border-radius:999px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}.dark{margin:0 10px;border-radius:28px}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.res{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.res b{font-family:"Instrument Serif";font-weight:400;font-size:3.6rem;line-height:1;display:block}
+.res p{color:var(--muted);font-size:.95rem;margin-top:6px}
+@media(max-width:860px){.results{grid-template-columns:1fr 1fr}}
+
+.case{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:24px}
+.case .q{padding:46px}
+.case blockquote{font-family:"Instrument Serif";font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25}
+.case cite{display:block;margin-top:22px;font-style:normal;color:var(--muted)}
+.case cite b{color:var(--ink);display:block}
+.case .ba{background:var(--soft);padding:46px;display:grid;gap:14px;align-content:center}
+.ba div{display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;font-size:.92rem;align-items:center}
+.ba .h{font-weight:700;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.ba .x{color:#b4532a}
+.ba .v{color:#2f8f5b;font-weight:600}
+@media(max-width:860px){.case{grid-template-columns:1fr}.case .q,.case .ba{padding:28px}}
+
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:600;font-size:1.05rem}
+summary::after{content:"+";font-size:1.4rem;color:var(--accent);line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin-top:10px}
+@media(max-width:860px){.faq{grid-template-columns:1fr;gap:20px}}
+
+.cta{background:var(--accent);color:#fff;border-radius:40px;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.cta h2{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1}
+.cta p{margin-top:16px;opacity:.92}
+.cta form{background:#fff;border-radius:24px;padding:28px;display:grid;gap:12px}
+.cta input,.cta select{min-height:52px;border-radius:12px;border:1px solid var(--line);padding:0 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+.cta button{border:0;cursor:pointer;justify-content:center;font:inherit;font-weight:600}
+.cta small{color:var(--muted);text-align:center}
+@media(max-width:860px){.cta{grid-template-columns:1fr;padding:36px 22px;border-radius:28px}}
+footer{padding:60px 0 40px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer b{color:var(--ink);display:block;margin-bottom:8px}
+footer a{display:block}
+.copy{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:.85rem}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+.hero-vis{position:relative;padding-top:250px}.hero-vis>img{position:absolute;top:0;right:0;width:92%;height:430px;object-fit:cover;border-radius:28px}.hero-vis .chart{position:relative;margin-right:22%;padding:24px}@media(max-width:900px){.hero-vis{padding-top:170px}.hero-vis>img{height:260px}.hero-vis .chart{margin-right:0}}.m-band{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-bottom:60px}.m-band img{width:100%;height:250px;object-fit:cover;border-radius:18px}@media(max-width:760px){.m-band{grid-template-columns:1fr 1fr}.m-band img:first-child{grid-column:1/-1}}.case cite.who{display:flex;gap:14px;align-items:center}.case .who img{width:56px;height:56px;border-radius:50%;object-fit:cover}.faq-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;margin-top:28px}.cta-img{width:100%;height:200px;object-fit:cover;border-radius:22px;margin-bottom:28px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#"><svg viewBox="0 0 32 32"><circle cx="8" cy="16" r="5" fill="#12302d"/><circle cx="24" cy="8" r="4" fill="#e2774a"/><circle cx="24" cy="24" r="4" fill="#1b4541"/><path d="M8 16 24 8M8 16l16 8" stroke="#12302d" stroke-width="2"/></svg>Nexo</a>
+<nav><a href="#servicios">Servicios</a><a href="#metodo">Método</a><a href="#resultados">Resultados</a><a href="#faq">Preguntas</a></nav>
+<a class="btn btn--a" href="#contacto">Diagnóstico gratis</a></div></header>
+
+<section class="hero" style="padding-bottom:70px"><div class="wrap">
+<div><span class="eyebrow"><i></i>Consultoría organizacional para PyMEs</span>
+<h1 class="serif">Ordena tu empresa.<br><em>Libera</em> tu tiempo.</h1>
+<p>Estructuramos procesos, documentación y recursos humanos para que tu negocio funcione sin depender de ti en cada decisión.</p>
+<div class="btns"><a class="btn btn--a" href="#contacto">Agenda un diagnóstico →</a><a class="btn btn--o" href="#servicios">Ver servicios</a></div></div>
+<div class="hero-vis"><img src="img/hero.jpg" alt="Consultores trabajando con un cliente"><div class="chart">
+<h4><span>Estructura organizacional</span><span>Antes → Después</span></h4>
+<div class="org">
+<div class="node top">Dirección general</div>
+<div class="lvl"><div class="node">Operaciones</div><div class="node">Finanzas</div><div class="node ok">Recursos Humanos</div></div>
+<div class="lvl"><div class="node">Manuales ✓</div><div class="node">Políticas ✓</div><div class="node">KPIs ✓</div></div>
+</div>
+<div class="kpis"><div class="kpi"><small>Rotación de personal</small><b>-38%</b><em>▼ en 6 meses</em></div><div class="kpi"><small>Procesos documentados</small><b>46</b><em>▲ desde 0</em></div></div></div>
+</div></div></section>
+
+<div class="trust"><div class="wrap"><span>Han confiado en nosotros:</span><span>Grupo Delta</span><span>Farmacias Vida</span><span>Logística Norte</span><span>Clínica Sana</span><span>Alimentos Real</span></div></div>
+
+<section><div class="wrap">
+<div class="sh"><div><small>¿Te suena familiar?</small><h2 class="serif">Cuando la empresa crece, el desorden también</h2></div><p>La mayoría de los negocios llegan a un punto donde el dueño hace de todo y nada está por escrito. Ahí entramos nosotros.</p></div>
+<div class="pain">
+<div><b>Todo pasa por ti</b><p>Nadie decide sin consultarte y no puedes tomarte vacaciones.</p></div>
+<div><b>Nada está documentado</b><p>Cada quien hace las cosas a su manera y se pierde el conocimiento.</p></div>
+<div><b>Alta rotación</b><p>Contratas, capacitas y se van. Puestos sin funciones claras.</p></div>
+</div></div></section>
+
+<section id="servicios" style="padding-top:0"><div class="wrap">
+<div class="sh"><div><small>Servicios</small><h2 class="serif">Todo lo que tu organización necesita para crecer en orden</h2></div><p>Contrata un servicio puntual o un acompañamiento integral. Nos adaptamos al tamaño y etapa de tu empresa.</p></div>
+<div class="svcs">
+<div class="svc feat"><div class="ic">🧭</div><h3>Organización empresarial</h3><p>Diseñamos la estructura que tu empresa necesita hoy y la que necesitará mañana.</p><ul><li>Organigrama y líneas de mando</li><li>Misión, visión y valores</li><li>Planeación estratégica</li></ul></div>
+<div class="svc"><div class="ic">📑</div><h3>Documentación y procesos</h3><p>Convertimos lo que está en la cabeza de tu equipo en procesos claros y replicables.</p><ul><li>Manuales de procedimientos</li><li>Políticas internas</li><li>Mapeo y mejora de procesos</li></ul></div>
+<div class="svc"><div class="ic">👥</div><h3>Recursos Humanos</h3><p>Atraemos, ordenamos y retenemos al talento correcto para cada puesto.</p><ul><li>Descripciones y perfiles de puesto</li><li>Reclutamiento y selección</li><li>Evaluación de desempeño</li></ul></div>
+<div class="svc"><div class="ic">⚖️</div><h3>Cumplimiento normativo</h3><p>Evita multas y riesgos con la normatividad laboral vigente.</p><ul><li>NOM-035 y NOM-037</li><li>Reglamento interior de trabajo</li><li>Contratos y expedientes</li></ul></div>
+<div class="svc"><div class="ic">🎓</div><h3>Capacitación</h3><p>Programas para desarrollar líderes y equipos de alto desempeño.</p><ul><li>Liderazgo y mandos medios</li><li>Inducción de personal</li><li>Detección de necesidades</li></ul></div>
+<div class="svc"><div class="ic">📈</div><h3>Indicadores y control</h3><p>Mide lo que importa y toma decisiones con datos, no con intuición.</p><ul><li>KPIs por área</li><li>Tableros de control</li><li>Clima y cultura laboral</li></ul></div>
+</div></div></section>
+
+<section class="dark" id="metodo"><div class="wrap">
+<div class="sh"><div><small>Método Nexo</small><h2 class="serif">Un proceso claro, con entregables en cada etapa</h2></div><p>Trabajamos contigo y con tu equipo, no desde una oficina lejana. Cada fase termina con algo tangible.</p></div>
+<div class="m-band"><img src="img/proceso.jpg" alt="" loading="lazy"><img src="img/taller.jpg" alt="" loading="lazy"><img src="img/docs.jpg" alt="" loading="lazy"></div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Diagnóstico</h3><p>Entrevistas, revisión de documentos y análisis de la operación.</p><span>Semana 1–2</span></div>
+<div class="step"><b>02</b><h3>Diseño</h3><p>Estructura, procesos y políticas a la medida de tu empresa.</p><span>Semana 3–6</span></div>
+<div class="step"><b>03</b><h3>Implementación</h3><p>Capacitamos a tu equipo y acompañamos la adopción.</p><span>Semana 7–10</span></div>
+<div class="step"><b>04</b><h3>Seguimiento</h3><p>Medimos resultados y ajustamos con indicadores reales.</p><span>Continuo</span></div>
+</div></div></section>
+
+<section id="resultados"><div class="wrap">
+<div class="sh"><div><small>Resultados</small><h2 class="serif">Empresas más ordenadas, equipos más tranquilos</h2></div></div>
+<div class="results">
+<div class="res"><b class="serif">+80</b><p>Empresas acompañadas</p></div>
+<div class="res"><b class="serif">1,200</b><p>Procesos documentados</p></div>
+<div class="res"><b class="serif">-35%</b><p>Rotación promedio</p></div>
+<div class="res"><b class="serif">12 h</b><p>Semanales recuperadas por el dueño</p></div>
+</div>
+<div class="case">
+<div class="q"><blockquote>“Pasé de estar apagando incendios todo el día a tener un equipo que sabe exactamente qué hacer. Por primera vez en 8 años me tomé dos semanas de vacaciones.”</blockquote><cite class="who"><img src="img/cliente.jpg" alt=""><span><b>Gabriela Ortiz</b>Directora, Farmacias Vida · 45 colaboradores</span></cite></div>
+<div class="ba">
+<div class="h"><span></span><span>Antes</span><span>Después</span></div>
+<div><span>Manuales</span><span class="x">0</span><span class="v">32</span></div>
+<div><span>Rotación anual</span><span class="x">54%</span><span class="v">21%</span></div>
+<div><span>Tiempo de inducción</span><span class="x">6 semanas</span><span class="v">8 días</span></div>
+<div><span>NOM-035</span><span class="x">Sin cumplir</span><span class="v">Cumplida</span></div>
+</div></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+<div><small style="color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem">Preguntas frecuentes</small><h2 class="serif" style="font-size:clamp(2.2rem,4.8vw,3.4rem);line-height:1.05;margin-top:10px">Resolvemos tus dudas</h2><img class="faq-img" src="img/equipo.jpg" alt="" loading="lazy"></div>
+<div>
+<details open><summary>¿Trabajan con empresas pequeñas?</summary><p>Sí. La mayoría de nuestros clientes tienen entre 5 y 150 colaboradores. Adaptamos el alcance a tu tamaño y presupuesto.</p></details>
+<details><summary>¿Puedo contratar solo un servicio?</summary><p>Claro. Puedes empezar, por ejemplo, solo con descripciones de puesto o con el manual de procedimientos, y crecer después.</p></details>
+<details><summary>¿Cuánto tiempo toma un proyecto?</summary><p>Un proyecto integral toma de 8 a 12 semanas. Servicios puntuales pueden entregarse en 2 a 4 semanas.</p></details>
+<details><summary>¿Trabajan de forma presencial o remota?</summary><p>Ambas. Combinamos visitas a tu empresa con sesiones en línea para avanzar más rápido.</p></details>
+</div></div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap cta">
+<div><img class="cta-img" src="img/manos.jpg" alt="" loading="lazy"><h2 class="serif">Agenda tu diagnóstico organizacional sin costo</h2><p>En 45 minutos identificamos las 3 áreas que más están frenando a tu empresa y te damos un plan de acción.</p></div>
+<form onsubmit="event.preventDefault();alert('¡Gracias! Te contactaremos para agendar tu diagnóstico.')">
+<input placeholder="Nombre" required><input placeholder="Empresa" required><input type="tel" placeholder="Teléfono / WhatsApp" required>
+<select><option>¿Qué te interesa?</option><option>Organización empresarial</option><option>Documentación y procesos</option><option>Recursos Humanos</option><option>Cumplimiento normativo</option><option>Capacitación</option><option>Todo / no estoy seguro</option></select>
+<select><option>Número de colaboradores</option><option>1 – 10</option><option>11 – 50</option><option>51 – 150</option><option>Más de 150</option></select>
+<button class="btn">Agendar diagnóstico</button><small>Respuesta en menos de 24 horas hábiles</small></form>
+</div></section>
+
+<footer><div class="wrap">
+<div><a class="logo" href="#" style="display:flex;margin-bottom:12px"><svg viewBox="0 0 32 32" style="width:28px;height:28px"><circle cx="8" cy="16" r="5" fill="#12302d"/><circle cx="24" cy="8" r="4" fill="#e2774a"/><circle cx="24" cy="24" r="4" fill="#1b4541"/><path d="M8 16 24 8M8 16l16 8" stroke="#12302d" stroke-width="2"/></svg>Nexo</a><p>Consultoría organizacional, procesos y recursos humanos para empresas que quieren crecer en orden.</p></div>
+<div><b>Servicios</b><a href="#servicios">Organización</a><a href="#servicios">Documentación</a><a href="#servicios">Recursos Humanos</a><a href="#servicios">Capacitación</a></div>
+<div><b>Contacto</b><a href="#">contacto@nexo.mx</a><a href="#">(55) 4321 0000</a><a href="#">LinkedIn</a></div>
+</div><div class="wrap copy">© Nexo Consultoría Organizacional</div></footer>
+<!-- kit:start — mejoras comunes (menú móvil, animaciones, WhatsApp). Cambia el número en KIT_WA. -->
+<style>
+html,body{overflow-x:clip}
+.kit-rv{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)!important}
+.kit-rv.kit-in{opacity:1;translate:0 0}
+.kit-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.kit-wa:hover{transform:scale(1.08)}
+.kit-wa svg{width:30px;height:30px;fill:#fff}
+.kit-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:kitPulse 2.4s infinite}
+@keyframes kitPulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.kit-burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;position:relative;z-index:102;padding:0;flex:none}
+.kit-burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.3s;border-radius:2px}
+.kit-open .kit-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.kit-open .kit-burger span:nth-child(2){opacity:0}
+.kit-open .kit-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.kit-menu{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:1.5rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
+.kit-menu a{opacity:0;translate:0 12px;transition:.4s}
+.kit-open .kit-menu{opacity:1;pointer-events:auto}
+.kit-open .kit-menu a{opacity:1;translate:0 0}
+.kit-open{overflow:hidden}
+@media(max-width:860px){.kit-burger{display:block}}
+@media(max-width:560px){.kit-hide-sm{display:none!important}}
+@media(prefers-reduced-motion:reduce){.kit-rv{opacity:1;translate:none;transition:none!important}.kit-wa::after{animation:none}}
+</style>
+<script>
+(() => {
+  const KIT_WA = "5210000000000"; // ← número de WhatsApp del negocio
+  const d = document, b = d.body;
+
+  // Botón flotante de WhatsApp
+  const wa = d.createElement("a");
+  wa.className = "kit-wa"; wa.href = "https://wa.me/" + KIT_WA; wa.target = "_blank"; wa.rel = "noopener"; wa.ariaLabel = "WhatsApp";
+  wa.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  b.appendChild(wa);
+
+  // Menú móvil
+  const seen = new Set();
+  const links = [...d.querySelectorAll('header a[href^="#"], body > nav a[href^="#"]')].filter(a => {
+    const h = a.getAttribute("href");
+    if (h === "#" || a.matches(".btn, .logo, .logo *") || seen.has(h)) return false;
+    seen.add(h); return true;
+  });
+  if (links.length) {
+    const bar = links[0].closest(".wrap") || links[0].closest("header, nav");
+    const cta = [...bar.querySelectorAll("a.btn")].pop();
+    const st = getComputedStyle(b);
+    const menu = d.createElement("div");
+    menu.className = "kit-menu";
+    menu.style.background = st.backgroundColor === "rgba(0, 0, 0, 0)" ? "#fff" : st.backgroundColor;
+    menu.style.color = st.color;
+    links.forEach((a, i) => { const c = d.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; c.style.transitionDelay = (i * 50 + 80) + "ms"; menu.appendChild(c); });
+    if (cta) { const c = cta.cloneNode(true); c.style.transitionDelay = (links.length * 50 + 80) + "ms"; menu.appendChild(c); cta.classList.add("kit-hide-sm"); }
+    const btn = d.createElement("button");
+    btn.className = "kit-burger"; btn.ariaLabel = "Abrir menú";
+    btn.innerHTML = "<span></span><span></span><span></span>";
+    bar.appendChild(btn);
+    b.appendChild(menu);
+    const toggle = (on) => { b.classList.toggle("kit-open", on); btn.style.color = on ? st.color : ""; btn.style.position = on ? "fixed" : ""; btn.style.right = on ? "20px" : ""; btn.style.top = on ? "20px" : ""; };
+    btn.addEventListener("click", () => toggle(!b.classList.contains("kit-open")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+  }
+
+  // Animaciones al hacer scroll (solo lo que está fuera de la pantalla al cargar)
+  if (!("IntersectionObserver" in window)) return;
+  const targets = [];
+  d.querySelectorAll("section *").forEach((el) => {
+    const p = el.parentElement;
+    if (el.closest("form, .kit-menu, table, svg") || el.parentElement.closest("[data-kit]")) return;
+    if (getComputedStyle(p).display.includes("grid") && p.children.length > 1) { el.dataset.kit = ""; targets.push(el); }
+  });
+  d.querySelectorAll("section .wrap > *").forEach((el) => {
+    if (el.closest("[data-kit]") || el.querySelector("[data-kit]")) return;
+    el.dataset.kit = ""; targets.push(el);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("kit-in"); io.unobserve(e.target);
+    setTimeout(() => { e.target.classList.remove("kit-rv", "kit-in"); e.target.style.transitionDelay = ""; }, 1600);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const pending = [];
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+    const sib = [...el.parentElement.children].filter((s) => s.hasAttribute("data-kit"));
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + "ms";
+    el.classList.add("kit-rv"); io.observe(el); pending.push(el);
+  });
+  // Respaldo: si el observador no se dispara (saltos con #ancla, iframes), revisa al hacer scroll
+  let tick = 0;
+  const check = () => { tick = 0; pending.forEach((el) => {
+    if (el.classList.contains("kit-rv") && !el.classList.contains("kit-in") && el.getBoundingClientRect().top < innerHeight) {
+      el.classList.add("kit-in"); io.unobserve(el);
+      setTimeout(() => { el.classList.remove("kit-rv", "kit-in"); el.style.transitionDelay = ""; }, 1600);
+    } }); };
+  addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
+  addEventListener("hashchange", () => setTimeout(check, 50));
+  setTimeout(check, 400);
+})();
+</script>
+<!-- kit:end -->
+</body>
+</html>

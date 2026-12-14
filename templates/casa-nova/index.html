@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Nova — Inmobiliaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ef;--green:#1d3b2f;--green2:#2c5545;--gold:#c9a96e;--ink:#1a1f1c;--muted:#6e756f;--line:#e2ddd3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.serif{font-family:Fraunces,serif;font-weight:400;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;transition:.25s}
+.btn:hover{background:var(--green2)}
+.btn--gold{background:var(--gold);color:var(--green)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:88px}
+.logo{font-size:1.6rem}
+.logo b{color:var(--gold);font-weight:600}
+header ul{display:flex;gap:32px;list-style:none;font-weight:500;color:var(--muted)}
+@media(max-width:900px){header ul{display:none}}
+.hero{padding:0 0 60px}
+.hero__box{border-radius:32px;min-height:640px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:60px;color:#fff;background:
+ linear-gradient(180deg,rgba(15,30,24,.15),rgba(15,30,24,.75)),
+ url(img/hero.jpg) center/cover}
+.house{position:absolute;right:8%;bottom:20%;width:min(48%,560px);aspect-ratio:2/1}
+.house i{position:absolute;background:#f2ede3;border-radius:4px}
+.house .a{left:0;bottom:0;width:60%;height:55%;background:#ece6da}
+.house .b{left:35%;bottom:40%;width:65%;height:45%;background:#f7f3ec}
+.house .g1,.house .g2{background:rgba(29,59,47,.75)}
+.house .g1{left:6%;bottom:10%;width:22%;height:30%}
+.house .g2{left:45%;bottom:52%;width:45%;height:22%}
+.house .r{left:30%;bottom:85%;width:74%;height:6%;background:#2a2a2a}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;max-width:700px;position:relative}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.search{position:relative;background:#fff;border-radius:20px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr) auto;gap:6px;color:var(--ink);max-width:900px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.search label{padding:10px 18px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.search label:nth-child(3){border:0}
+.search small{font-size:.75rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.search select{border:0;font:inherit;font-weight:600;font-size:16px;background:none;color:var(--ink);padding:4px 0;outline:0}
+.search .btn{border-radius:14px;height:100%;justify-content:center}
+@media(max-width:860px){.hero__box{padding:30px 22px;min-height:720px}.search{grid-template-columns:1fr}.search label{border:0;border-bottom:1px solid var(--line)}.house{width:80%;right:10%;bottom:46%}}
+section{padding:100px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.sh small{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.sh h2{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.08;margin-top:8px}
+.props{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.prop{background:#fff;border-radius:24px;overflow:hidden;transition:.3s}
+.prop:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(29,59,47,.4)}
+.prop .img{aspect-ratio:4/3;position:relative}
+.prop:nth-child(1) .img{background:linear-gradient(160deg,#c7d6cf,#7c9a8b)}
+.prop:nth-child(2) .img{background:linear-gradient(160deg,#e8d8bf,#b99868)}
+.prop:nth-child(3) .img{background:linear-gradient(160deg,#cfd8e2,#7d93a8)}
+.prop:nth-child(4) .img{background:linear-gradient(160deg,#ddd0c4,#9a8370)}
+.prop:nth-child(5) .img{background:linear-gradient(160deg,#c9d4c0,#6f8a5f)}
+.prop:nth-child(6) .img{background:linear-gradient(160deg,#e4e0d8,#a39d90)}
+.prop .badge{position:absolute;top:16px;left:16px;background:#fff;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700}
+.prop .fav{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.prop .body{padding:22px 24px 26px}
+.prop .price{font-family:Fraunces,serif;font-size:1.6rem;color:var(--green)}
+.prop h3{font-size:1.05rem;margin:4px 0 2px}
+.prop .loc{color:var(--muted);font-size:.9rem}
+.prop .feat{display:flex;gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+@media(max-width:960px){.props{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.props{grid-template-columns:1fr}}
+.zones{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:16px}
+.zone{border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden}
+.zone:nth-child(1){grid-row:span 2;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.5)),linear-gradient(160deg,#4f7564,#1d3b2f)}
+.zone:nth-child(2){background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.5)),linear-gradient(160deg,#c9a96e,#8a6c3a)}
+.zone:nth-child(3){background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.5)),linear-gradient(160deg,#7d93a8,#3e5366)}
+.zone:nth-child(4){grid-column:span 2;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.5)),linear-gradient(160deg,#a39d90,#5a554b)}
+.zone h3{font-family:Fraunces,serif;font-weight:400;font-size:1.8rem}
+@media(max-width:800px){.zones{grid-template-columns:1fr;grid-template-rows:none}.zone{min-height:200px;grid-row:auto!important;grid-column:auto!important}}
+.services{background:var(--green);color:#fff;border-radius:32px;padding:80px 60px;display:grid;grid-template-columns:1fr 1.3fr;gap:60px}
+.services h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1}
+.services p{color:#b9cbc1}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.sgrid div{border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
+.sgrid b{color:var(--gold);font-family:Fraunces,serif;font-size:1.3rem;font-weight:400;display:block;margin-bottom:6px}
+@media(max-width:900px){.services{grid-template-columns:1fr;padding:44px 26px}.sgrid{grid-template-columns:1fr}}
+.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.agent{text-align:center}
+.agent .ph{aspect-ratio:1;border-radius:50%;background:linear-gradient(160deg,#e2ddd3,#c9c0b0);margin-bottom:14px;display:grid;place-items:center;font-family:Fraunces,serif;font-size:2.6rem;color:var(--green)}
+.agent span{color:var(--muted);font-size:.9rem}
+@media(max-width:800px){.agents{grid-template-columns:1fr 1fr}}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.contact h2{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.08;margin:10px 0 18px}
+.contact p{color:var(--muted)}
+.contact form{background:#fff;border-radius:24px;padding:34px;display:grid;gap:12px}
+.contact input,.contact select{min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font:inherit;font-size:16px;background:var(--bg)}
+.contact button{border:0;cursor:pointer;justify-content:center;font:inherit;font-weight:600}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.prop .img{overflow:hidden}.prop .img img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.prop:hover .img img{transform:scale(1.06)}.zone{background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.7)),var(--img) center/cover!important;transition:transform .4s}.zone:hover{transform:scale(.985)}.agent img.ph{width:100%;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo serif" href="#">Casa<b>Nova</b></a>
+<ul><li><a href="#propiedades">Propiedades</a></li><li><a href="#zonas">Zonas</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#asesores">Asesores</a></li></ul>
+<a class="btn" href="#contacto">Vender mi propiedad</a></div></header>
+
+<div class="wrap hero"><div class="hero__box">
+<h1 class="serif">Encuentra el lugar donde <em>empieza</em> tu historia</h1>
+<form class="search" onsubmit="event.preventDefault();location.hash='propiedades'">
+<label><small>Operación</small><select><option>Comprar</option><option>Rentar</option></select></label>
+<label><small>Tipo</small><select><option>Casa</option><option>Departamento</option><option>Terreno</option><option>Oficina</option></select></label>
+<label><small>Zona</small><select><option>Todas las zonas</option><option>Polanco</option><option>Condesa</option><option>Santa Fe</option><option>Valle</option></select></label>
+<button class="btn">Buscar →</button></form>
+</div></div>
+
+<section id="propiedades" style="padding-top:40px"><div class="wrap">
+<div class="sh"><div><small>Destacadas</small><h2 class="serif">Propiedades exclusivas</h2></div><a class="btn" href="#contacto">Ver todas</a></div>
+<div class="props">
+<article class="prop"><div class="img"><img src="img/p1.jpg" alt="" loading="lazy"><span class="badge">En venta</span><span class="fav">♡</span></div><div class="body"><div class="price">$8,450,000</div><h3>Residencia con jardín</h3><p class="loc">Lomas Verdes, Edo. Méx.</p><div class="feat"><span>🛏 4 rec</span><span>🛁 3.5 baños</span><span>📐 320 m²</span></div></div></article>
+<article class="prop"><div class="img"><img src="img/p2.jpg" alt="" loading="lazy"><span class="badge">En venta</span><span class="fav">♡</span></div><div class="body"><div class="price">$5,900,000</div><h3>Penthouse con terraza</h3><p class="loc">Condesa, CDMX</p><div class="feat"><span>🛏 2 rec</span><span>🛁 2 baños</span><span>📐 140 m²</span></div></div></article>
+<article class="prop"><div class="img"><img src="img/p3.jpg" alt="" loading="lazy"><span class="badge">Renta</span><span class="fav">♡</span></div><div class="body"><div class="price">$38,000<small style="font-size:.9rem">/mes</small></div><h3>Departamento amueblado</h3><p class="loc">Polanco, CDMX</p><div class="feat"><span>🛏 2 rec</span><span>🛁 2 baños</span><span>📐 110 m²</span></div></div></article>
+<article class="prop"><div class="img"><img src="img/p4.jpg" alt="" loading="lazy"><span class="badge">Preventa</span><span class="fav">♡</span></div><div class="body"><div class="price">$3,250,000</div><h3>Loft minimalista</h3><p class="loc">Roma Norte, CDMX</p><div class="feat"><span>🛏 1 rec</span><span>🛁 1 baño</span><span>📐 72 m²</span></div></div></article>
+<article class="prop"><div class="img"><img src="img/p5.jpg" alt="" loading="lazy"><span class="badge">En venta</span><span class="fav">♡</span></div><div class="body"><div class="price">$12,800,000</div><h3>Casa de campo</h3><p class="loc">Valle de Bravo</p><div class="feat"><span>🛏 5 rec</span><span>🛁 4 baños</span><span>📐 600 m²</span></div></div></article>
+<article class="prop"><div class="img"><img src="img/p6.jpg" alt="" loading="lazy"><span class="badge">Renta</span><span class="fav">♡</span></div><div class="body"><div class="price">$95,000<small style="font-size:.9rem">/mes</small></div><h3>Oficina corporativa</h3><p class="loc">Santa Fe, CDMX</p><div class="feat"><span>🏢 Piso 18</span><span>🚗 6 cajones</span><span>📐 280 m²</span></div></div></article>
+</div></div></section>
+
+<section id="zonas" style="padding-top:0"><div class="wrap">
+<div class="sh"><div><small>Zonas</small><h2 class="serif">Las mejores ubicaciones</h2></div></div>
+<div class="zones">
+<div class="zone" style="--img:url(img/z1.jpg)"><h3>Polanco</h3><span>42 propiedades</span></div>
+<div class="zone" style="--img:url(img/z2.jpg)"><h3>Condesa</h3><span>28 propiedades</span></div>
+<div class="zone" style="--img:url(img/z3.jpg)"><h3>Santa Fe</h3><span>35 propiedades</span></div>
+<div class="zone" style="--img:url(img/z4.jpg)"><h3>Valle de Bravo</h3><span>12 propiedades</span></div>
+</div></div></section>
+
+<section id="servicios" style="padding-top:0"><div class="wrap services">
+<div><small style="color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem">Servicios</small><h2 class="serif" style="margin:10px 0 16px">Te acompañamos en cada paso</h2><p>Desde la primera visita hasta la firma ante notario, con total transparencia.</p></div>
+<div class="sgrid">
+<div><b>Compra y venta</b><p>Valuación profesional y estrategia de comercialización.</p></div>
+<div><b>Rentas</b><p>Investigación de inquilinos y póliza jurídica.</p></div>
+<div><b>Crédito hipotecario</b><p>Comparamos más de 10 bancos por ti.</p></div>
+<div><b>Asesoría legal</b><p>Revisión de escrituras y trámites notariales.</p></div>
+</div></div></section>
+
+<section id="asesores" style="padding-top:0"><div class="wrap">
+<div class="sh"><div><small>Equipo</small><h2 class="serif">Asesores certificados AMPI</h2></div></div>
+<div class="agents">
+<div class="agent"><img class="ph" src="img/a1.jpg" alt="" loading="lazy"><h3>Ana Torres</h3><span>Residencial</span></div>
+<div class="agent"><img class="ph" src="img/a2.jpg" alt="" loading="lazy"><h3>Luis Medina</h3><span>Corporativo</span></div>
+<div class="agent"><img class="ph" src="img/a3.jpg" alt="" loading="lazy"><h3>Carla Núñez</h3><span>Rentas</span></div>
+<div class="agent"><img class="ph" src="img/a4.jpg" alt="" loading="lazy"><h3>Javier Ortiz</h3><span>Inversión</span></div>
+</div></div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap contact">
+<div><small style="color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem">Contacto</small><h2 class="serif">¿Quieres vender o comprar? Hablemos.</h2><p>Valuación gratuita de tu propiedad en 48 horas.</p></div>
+<form onsubmit="event.preventDefault();alert('¡Gracias! Un asesor te contactará.')">
+<input placeholder="Nombre" required><input type="tel" placeholder="Teléfono" required><input type="email" placeholder="Correo">
+<select><option>Quiero comprar</option><option>Quiero vender</option><option>Quiero rentar</option></select>
+<button class="btn">Enviar</button></form></div></section>
+
+<footer><div class="wrap"><span class="serif" style="font-size:1.2rem;color:var(--ink)">Casa<b style="color:var(--gold)">Nova</b></span><span>Av. Masaryk 300, Polanco · (55) 4000 2020</span><span>© Casa Nova Bienes Raíces</span></div></footer>
+<!-- kit:start — mejoras comunes (menú móvil, animaciones, WhatsApp). Cambia el número en KIT_WA. -->
+<style>
+html,body{overflow-x:clip}
+.kit-rv{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)!important}
+.kit-rv.kit-in{opacity:1;translate:0 0}
+.kit-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
+.kit-wa:hover{transform:scale(1.08)}
+.kit-wa svg{width:30px;height:30px;fill:#fff}
+.kit-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:kitPulse 2.4s infinite}
+@keyframes kitPulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.kit-burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;position:relative;z-index:102;padding:0;flex:none}
+.kit-burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.3s;border-radius:2px}
+.kit-open .kit-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.kit-open .kit-burger span:nth-child(2){opacity:0}
+.kit-open .kit-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.kit-menu{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:1.5rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
+.kit-menu a{opacity:0;translate:0 12px;transition:.4s}
+.kit-open .kit-menu{opacity:1;pointer-events:auto}
+.kit-open .kit-menu a{opacity:1;translate:0 0}
+.kit-open{overflow:hidden}
+@media(max-width:860px){.kit-burger{display:block}}
+@media(max-width:560px){.kit-hide-sm{display:none!important}}
+@media(prefers-reduced-motion:reduce){.kit-rv{opacity:1;translate:none;transition:none!important}.kit-wa::after{animation:none}}
+</style>
+<script>
+(() => {
+  const KIT_WA = "5210000000000"; // ← número de WhatsApp del negocio
+  const d = document, b = d.body;
+
+  // Botón flotante de WhatsApp
+  const wa = d.createElement("a");
+  wa.className = "kit-wa"; wa.href = "https://wa.me/" + KIT_WA; wa.target = "_blank"; wa.rel = "noopener"; wa.ariaLabel = "WhatsApp";
+  wa.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  b.appendChild(wa);
+
+  // Menú móvil
+  const seen = new Set();
+  const links = [...d.querySelectorAll('header a[href^="#"], body > nav a[href^="#"]')].filter(a => {
+    const h = a.getAttribute("href");
+    if (h === "#" || a.matches(".btn, .logo, .logo *") || seen.has(h)) return false;
+    seen.add(h); return true;
+  });
+  if (links.length) {
+    const bar = links[0].closest(".wrap") || links[0].closest("header, nav");
+    const cta = [...bar.querySelectorAll("a.btn")].pop();
+    const st = getComputedStyle(b);
+    const menu = d.createElement("div");
+    menu.className = "kit-menu";
+    menu.style.background = st.backgroundColor === "rgba(0, 0, 0, 0)" ? "#fff" : st.backgroundColor;
+    menu.style.color = st.color;
+    links.forEach((a, i) => { const c = d.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; c.style.transitionDelay = (i * 50 + 80) + "ms"; menu.appendChild(c); });
+    if (cta) { const c = cta.cloneNode(true); c.style.transitionDelay = (links.length * 50 + 80) + "ms"; menu.appendChild(c); cta.classList.add("kit-hide-sm"); }
+    const btn = d.createElement("button");
+    btn.className = "kit-burger"; btn.ariaLabel = "Abrir menú";
+    btn.innerHTML = "<span></span><span></span><span></span>";
+    bar.appendChild(btn);
+    b.appendChild(menu);
+    const toggle = (on) => { b.classList.toggle("kit-open", on); btn.style.color = on ? st.color : ""; btn.style.position = on ? "fixed" : ""; btn.style.right = on ? "20px" : ""; btn.style.top = on ? "20px" : ""; };
+    btn.addEventListener("click", () => toggle(!b.classList.contains("kit-open")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+  }
+
+  // Animaciones al hacer scroll (solo lo que está fuera de la pantalla al cargar)
+  if (!("IntersectionObserver" in window)) return;
+  const targets = [];
+  d.querySelectorAll("section *").forEach((el) => {
+    const p = el.parentElement;
+    if (el.closest("form, .kit-menu, table, svg") || el.parentElement.closest("[data-kit]")) return;
+    if (getComputedStyle(p).display.includes("grid") && p.children.length > 1) { el.dataset.kit = ""; targets.push(el); }
+  });
+  d.querySelectorAll("section .wrap > *").forEach((el) => {
+    if (el.closest("[data-kit]") || el.querySelector("[data-kit]")) return;
+    el.dataset.kit = ""; targets.push(el);
+  });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("kit-in"); io.unobserve(e.target);
+    setTimeout(() => { e.target.classList.remove("kit-rv", "kit-in"); e.target.style.transitionDelay = ""; }, 1600);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  const pending = [];
+  targets.forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+    const sib = [...el.parentElement.children].filter((s) => s.hasAttribute("data-kit"));
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + "ms";
+    el.classList.add("kit-rv"); io.observe(el); pending.push(el);
+  });
+  // Respaldo: si el observador no se dispara (saltos con #ancla, iframes), revisa al hacer scroll
+  let tick = 0;
+  const check = () => { tick = 0; pending.forEach((el) => {
+    if (el.classList.contains("kit-rv") && !el.classList.contains("kit-in") && el.getBoundingClientRect().top < innerHeight) {
+      el.classList.add("kit-in"); io.unobserve(el);
+      setTimeout(() => { el.classList.remove("kit-rv", "kit-in"); el.style.transitionDelay = ""; }, 1600);
+    } }); };
+  addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
+  addEventListener("hashchange", () => setTimeout(check, 50));
+  setTimeout(check, 400);
+})();
+</script>
+<!-- kit:end -->
+</body>
+</html>
