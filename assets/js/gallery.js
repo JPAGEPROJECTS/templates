@@ -31,7 +31,6 @@
 
   /* ---------- Brand and copy ---------- */
   $$("[data-brand]").forEach((el) => (el.textContent = CFG.brand));
-  $("[data-initials]").textContent = CFG.brand.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   $("[data-tagline]").textContent = CFG.tagline;
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   const mail = $("[data-mail]");

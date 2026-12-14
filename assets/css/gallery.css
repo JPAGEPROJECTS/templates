@@ -22,6 +22,7 @@
   --color-warm-caramel: #9C6234;
   --color-sand-beige: #CE9F74;
   --color-cool-white: #F1F2F6;
+  --color-brand: #593923; /* jpages logo */
 
   /* Light theme: white-first, brown only as accent */
   --bg: #ffffff;
@@ -32,7 +33,7 @@
   --text: var(--color-espresso-dark);
   --muted: #625d59;
   --accent: var(--color-warm-caramel);
-  --accent-hover: var(--color-earth-brown);
+  --accent-hover: var(--color-brand);
   --accent-ink: #ffffff;
   --accent-text: var(--color-earth-brown);
   --accent-soft: #f7ede3;
@@ -131,15 +132,15 @@ h3 { font-size: 1.15rem; letter-spacing: -.01em; line-height: 1.25; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); transition: background-color var(--fast); }
 .icon-btn:hover { background: var(--surface-2); }
 .link { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
-.only-dark { display: none; }
-[data-theme="dark"] .only-dark { display: block; }
-[data-theme="dark"] .only-light { display: none; }
+.only-dark { display: none !important; }
+[data-theme="dark"] .only-dark { display: block !important; }
+[data-theme="dark"] .only-light { display: none !important; }
 
 /* ---------- Topbar ---------- */
 .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
 .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); height: 68px; }
-.logo { display: flex; align-items: center; gap: var(--s-3); font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; }
-.logo__mark { width: 34px; height: 34px; border-radius: var(--r-sm); background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: .85rem; letter-spacing: 0; }
+.logo { display: flex; align-items: center; min-height: 44px; }
+.logo img { height: 30px; width: auto; }
 .topbar__nav { display: flex; gap: var(--s-6); font-size: .95rem; color: var(--muted); }
 .topbar__nav a { min-height: 44px; display: inline-flex; align-items: center; transition: color var(--fast); }
 .topbar__nav a:hover { color: var(--text); }

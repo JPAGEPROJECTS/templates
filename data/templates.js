@@ -3,7 +3,7 @@
    Edita aquí tu marca, WhatsApp, precios y plantillas.
    ========================================================= */
 window.SHOWCASE_CONFIG = {
-  brand: "Estudio Web",
+  brand: "jpages",
   tagline: "Landing pages profesionales listas para tu negocio",
   whatsapp: "5210000000000",           // número con código de país, sin + ni espacios
   email: "hola@tudominio.com",
