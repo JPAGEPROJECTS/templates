@@ -41,12 +41,19 @@ templates/<id>/index.html  Cada plantilla, autocontenida
 
 ## Pendiente de configurar (tú)
 - [ ] `data/templates.js`: número de WhatsApp real (`whatsapp`), correo, nombre de marca
-- [ ] `assets/template-kit.html`: número de WhatsApp del botón flotante de las plantillas (`KIT_WA`) y luego correr `tools/inject-kit.ps1`
+- [ ] `assets/template-kit.html`: número de WhatsApp del botón flotante de las plantillas (`KIT_WA`) y luego correr `tools/build.ps1`
 - [ ] Ajustar precios y entregables de cada plan
 
 ## Fotos y kit común
 - Cada plantilla tiene sus fotos en `templates/<id>/img/` (fotos de Unsplash, uso libre comercial, sin atribución obligatoria). Para un cliente real, reemplazar por sus fotos con el mismo nombre de archivo.
-- `assets/template-kit.html` se inserta en todas las plantillas (menú hamburguesa en móvil, animaciones al hacer scroll, botón flotante de WhatsApp). Si se edita, correr: `powershell -File tools\inject-kit.ps1`.
+- `assets/template-kit.html` se inserta en todas las plantillas (clases de iconos, menú hamburguesa en móvil, animaciones al hacer scroll, botón flotante de WhatsApp).
+- Iconos: Lucide (SVG en `assets/icons/`, licencia ISC incluida). Se usan con `<svg class="i i-16|i-20|i-24|i-32"><use href="#i-nombre"/></svg>`. Sin emojis en la interfaz.
+- Después de editar el kit, una plantilla o la galería, correr: `powershell -ExecutionPolicy Bypass -File tools\build.ps1`. Inserta el kit y genera en cada página un sprite solo con los iconos que usa (falla si falta un icono: copiarlo desde lucide-static a `assets/icons/`).
+
+## Diseño de la galería
+- Dirección: catálogo editorial en tonos café; tinta espresso sobre blanco frío y acento caramelo.
+- Paleta (tokens en `assets/css/gallery.css`): espresso #1A0E06, café tierra #5C4126, caramelo #9C6234, beige arena #CE9F74, blanco frío #F1F2F6.
+- Tipografías: Bricolage Grotesque (títulos) + Geist (texto). Modo claro y oscuro con botón (se recuerda en localStorage).
 
 ## Cómo agregar una plantilla nueva
 1. Crear `templates/<id>/index.html` (autocontenido, responsive).
@@ -58,3 +65,4 @@ templates/<id>/index.html  Cada plantilla, autocontenida
 - 2026-12-14: Revisión visual con capturas (Chrome headless) de galería y 15 plantillas a 1280px y 390px. Corregido: miniaturas de la galería (iframe recortado), precios con "$", badge de Kafé, banderas de Academia (Windows no muestra emoji de bandera).
 - Pendiente: poner WhatsApp/correo/marca/precios reales en data/templates.js.
 - 2026-12-14: Fotos reales en las 15 plantillas, rediseño de secciones con imágenes, kit común (menú móvil, animaciones, WhatsApp flotante). Galería: franja animada de portadas, FAQ y CTA final. Verificado con capturas en 1280px y 390px, sin errores de JS ni scroll horizontal.
+- 2026-12-14: Galería rediseñada (paleta café del cliente, modo claro/oscuro, skeleton de carga, estado vacío, accesibilidad). Todos los emojis de las plantillas reemplazados por iconos Lucide; Flowly recoloreado (grafito + menta) y Academia Nova (crema + rojo tomate). Nuevo `tools/build.ps1`. Verificado en 1280px y 390×844: sin errores de JS, sin scroll horizontal, sin iconos faltantes.

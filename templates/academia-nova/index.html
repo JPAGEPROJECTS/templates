@@ -7,39 +7,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fdfcff;--violet:#5b3cc4;--violet2:#efeafe;--amber:#ffb020;--pink:#ff6b9d;--ink:#1d1640;--muted:#6c6890;--line:#ebe7f7}
+:root{--bg:#fbf7f0;--violet:#c23f1e;--violet2:#fbe6df;--amber:#f0a73a;--pink:#c23f1e;--ink:#1f1a17;--muted:#6b625b;--line:#ece4d8;--accent:#e2643f;--sand:#f3ece1}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Outfit,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--violet);color:#fff;font-weight:600;transition:.2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--violet)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}
 .btn--a{background:var(--amber);color:var(--ink)}
 .btn--o{background:#fff;color:var(--ink);border:2px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:80px}
 .logo{font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:8px}
-.logo i{width:34px;height:34px;border-radius:10px;background:conic-gradient(var(--violet),var(--pink),var(--amber),var(--violet));font-style:normal}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--violet);font-style:normal}
 header nav{display:flex;gap:28px;font-weight:500;color:var(--muted)}
 @media(max-width:860px){header nav{display:none}}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:50px 0 90px}
 .hello{display:flex;gap:8px;flex-wrap:wrap}
 .hello span{padding:6px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
 .hello span:nth-child(1){background:var(--violet2);color:var(--violet)}
-.hello span:nth-child(2){background:#fff1d6;color:#b47500}
-.hello span:nth-child(3){background:#ffe3ee;color:#d43f78}
-.hello span:nth-child(4){background:#ddf6ee;color:#178a65}
+.hello span:nth-child(2){background:var(--sand);color:var(--ink)}
+.hello span:nth-child(3){background:var(--sand);color:var(--ink)}
+.hello span:nth-child(4){background:var(--sand);color:var(--ink)}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.03em;margin:22px 0}
 .hero h1 em{font-style:normal;color:var(--violet)}
 .hero p{color:var(--muted);font-size:1.15rem;max-width:480px;margin-bottom:30px}
 .hero .btns{display:flex;gap:12px;flex-wrap:wrap}
 .pf{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--muted);font-size:.92rem}
 .av{display:flex}
-.av i{width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-style:normal}
-.av i:first-child{margin:0}
+.av img{width:38px;height:38px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;object-fit:cover}
+.av img:first-child{margin:0}
 .card-stack{position:relative;aspect-ratio:1}
-.cs{position:absolute;border-radius:28px;padding:26px;color:#fff;box-shadow:0 30px 60px -30px rgba(29,22,64,.5)}
-.cs.a{inset:0 18% 26% 0;background:linear-gradient(180deg,rgba(91,60,196,.05),rgba(91,60,196,.95) 75%),url(img/hero.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end}
+.cs{position:absolute;border-radius:28px;padding:26px;color:#fff;box-shadow:0 24px 50px -30px rgba(31,26,23,.4)}
+.cs.a{inset:0 18% 26% 0;background:linear-gradient(180deg,rgba(31,26,23,0),rgba(31,26,23,.92) 75%),url(img/hero.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end}
 .cs.b{inset:30% 0 0 28%;background:var(--ink)}
 .cs b{font-size:2.6rem;display:block;line-height:1}
 .cs .lv{display:flex;gap:6px;margin-top:16px}
@@ -68,12 +68,12 @@ section{padding:90px 0}
 .method h2 em{font-style:normal;color:var(--amber)}
 .mlist{display:grid;gap:18px}
 .mlist div{display:flex;gap:16px;background:rgba(255,255,255,.06);padding:20px;border-radius:18px}
-.mlist em{font-style:normal;font-size:1.6rem}
-.mlist p{color:#b9b4da;font-size:.95rem}
+.mlist em{font-style:normal;color:var(--accent)}
+.mlist p{color:#c9bfb5;font-size:.95rem}
 @media(max-width:860px){.method{grid-template-columns:1fr;padding:40px 24px}}
 .sched{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .slot{border-radius:24px;padding:30px}
-.slot:nth-child(1){background:var(--violet2)}.slot:nth-child(2){background:#fff1d6}.slot:nth-child(3){background:#ffe3ee}
+.slot:nth-child(1){background:var(--violet2)}.slot:nth-child(2){background:var(--sand)}.slot:nth-child(3){background:var(--sand)}
 .slot h3{font-size:1.4rem}
 .slot ul{list-style:none;margin-top:14px;display:grid;gap:8px}
 .slot li{background:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;font-weight:500}
@@ -83,7 +83,7 @@ section{padding:90px 0}
 .t .lvl{display:inline-block;background:var(--violet2);color:var(--violet);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;margin-bottom:14px}
 .t b{display:block;margin-top:16px}
 @media(max-width:860px){.tst{grid-template-columns:1fr}}
-.enroll{background:linear-gradient(135deg,rgba(91,60,196,.95),rgba(138,92,246,.88) 60%,rgba(255,107,157,.85)),url(img/grupo.jpg) center/cover;color:#fff;border-radius:36px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.enroll{background:linear-gradient(135deg,rgba(194,63,30,.95),rgba(150,44,18,.9)),url(img/grupo.jpg) center/cover;color:#fff;border-radius:36px;padding:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .enroll h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05}
 .enroll form{background:#fff;border-radius:24px;padding:28px;display:grid;gap:12px}
 .enroll input,.enroll select{min-height:52px;border-radius:14px;border:2px solid var(--line);padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
@@ -95,6 +95,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<!-- icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-sunset" viewBox="0 0 24 24"><path d="M12 9V3" /><path d="m15 6-3 3-3-3" /><path d="M16 17a4 4 0 0 0-8 0" /><path d="m19.07 9.93-1.41 1.41" /><path d="M2 17h2" /><path d="M20 17h2" /><path d="M22 21H2" /><path d="m4.93 9.93 1.41 1.41" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol></svg><!-- icons:end -->
 <header><div class="wrap"><a class="logo" href="#"><i></i>Academia Nova</a>
 <nav><a href="#cursos">Cursos</a><a href="#metodo">Método</a><a href="#horarios">Horarios</a><a href="#opiniones">Opiniones</a></nav>
 <a class="btn" href="#inscripcion">Clase muestra gratis</a></div></header>
@@ -104,41 +105,41 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <h1>Habla un nuevo idioma en <em>6 meses</em> o menos</h1>
 <p>Clases en grupos pequeños, profesores nativos y un método práctico que te hace hablar desde el primer día.</p>
 <div class="btns"><a class="btn" href="#inscripcion">Reservar clase gratis</a><a class="btn btn--o" href="#cursos">Ver cursos</a></div>
-<div class="pf"><div class="av"><i style="background:#ffd6e5">😀</i><i style="background:#d9cffc">🙂</i><i style="background:#ffe9b8">😄</i><i style="background:#c9f0e2">😎</i></div>+3,000 alumnos ya hablan con confianza</div></div>
+<div class="pf"><div class="av"><img src="img/a1.jpg" alt=""><img src="img/a2.jpg" alt=""><img src="img/a3.jpg" alt=""></div>+3,000 alumnos ya hablan con confianza</div></div>
 <div class="card-stack">
 <div class="cs a"><span class="flag">EN</span><b>B2</b><span>Inglés intermedio-alto</span><div class="lv"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
-<div class="cs b"><span style="opacity:.7">Clase de hoy · 19:00</span><div class="q">💬 “How was your weekend?”</div><div class="q" style="background:var(--amber);color:var(--ink)">✨ “It was amazing, I went hiking!”</div></div>
+<div class="cs b"><span style="opacity:.7">Clase de hoy · 19:00</span><div class="q"><svg class="i i-16" aria-hidden="true"><use href="#i-message-circle"/></svg> “How was your weekend?”</div><div class="q" style="background:var(--amber);color:var(--ink)"><svg class="i i-16" aria-hidden="true"><use href="#i-sparkles"/></svg> “It was amazing, I went hiking!”</div></div>
 </div></div></section>
 
 <section id="cursos"><div class="wrap">
 <div class="sh"><small>Cursos</small><h2>Elige tu idioma</h2><p>Del nivel A1 al C1, con certificación internacional.</p></div>
 <div class="courses">
 <div class="course"><div class="f">EN</div><h3>Inglés</h3><p>General, de negocios y preparación TOEFL.</p><div class="meta"><span>6 niveles</span><span>$1,290/mes</span></div></div>
-<div class="course"><div class="f" style="background:var(--pink)">FR</div><h3>Francés</h3><p>Conversación y preparación DELF.</p><div class="meta"><span>5 niveles</span><span>$1,390/mes</span></div></div>
-<div class="course"><div class="f" style="background:#178a65">IT</div><h3>Italiano</h3><p>Ideal para viajar, estudiar o trabajar.</p><div class="meta"><span>4 niveles</span><span>$1,290/mes</span></div></div>
+<div class="course"><div class="f" style="background:#8a2f17">FR</div><h3>Francés</h3><p>Conversación y preparación DELF.</p><div class="meta"><span>5 niveles</span><span>$1,390/mes</span></div></div>
+<div class="course"><div class="f" style="background:var(--ink)">IT</div><h3>Italiano</h3><p>Ideal para viajar, estudiar o trabajar.</p><div class="meta"><span>4 niveles</span><span>$1,290/mes</span></div></div>
 <div class="course"><div class="f" style="background:var(--amber);color:var(--ink)">DE</div><h3>Alemán</h3><p>Preparación Goethe-Zertifikat.</p><div class="meta"><span>5 niveles</span><span>$1,490/mes</span></div></div>
 </div></div></section>
 
 <section id="metodo" style="padding-top:0"><div class="wrap method">
-<div><h2>Un método que te hace <em>hablar</em>, no memorizar</h2><p style="color:#b9b4da;margin-top:16px">80 % del tiempo de clase hablas tú. Aprendes como aprendiste tu primer idioma: usándolo.</p><img class="m-img" src="img/clase.jpg" alt="" loading="lazy"></div>
+<div><h2>Un método que te hace <em>hablar</em>, no memorizar</h2><p style="color:#c9bfb5;margin-top:16px">80 % del tiempo de clase hablas tú. Aprendes como aprendiste tu primer idioma: usándolo.</p><img class="m-img" src="img/clase.jpg" alt="" loading="lazy"></div>
 <div class="mlist">
-<div><em>👥</em><div><b>Grupos de máximo 6</b><p>Atención personalizada en cada clase.</p></div></div>
-<div><em>🎧</em><div><b>Profesores nativos</b><p>Acento real y cultura de cada país.</p></div></div>
-<div><em>📱</em><div><b>App de práctica</b><p>Ejercicios diarios de 10 minutos.</p></div></div>
+<div><em><svg class="i i-24" aria-hidden="true"><use href="#i-users"/></svg></em><div><b>Grupos de máximo 6</b><p>Atención personalizada en cada clase.</p></div></div>
+<div><em><svg class="i i-24" aria-hidden="true"><use href="#i-headphones"/></svg></em><div><b>Profesores nativos</b><p>Acento real y cultura de cada país.</p></div></div>
+<div><em><svg class="i i-24" aria-hidden="true"><use href="#i-smartphone"/></svg></em><div><b>App de práctica</b><p>Ejercicios diarios de 10 minutos.</p></div></div>
 </div></div></section>
 
 <section id="horarios" style="padding-top:0"><div class="wrap">
 <div class="sh"><small>Horarios</small><h2>Se adapta a tu rutina</h2></div>
 <div class="sched">
-<div class="slot"><h3>☀️ Mañana</h3><ul><li>Lun y Mié<span>7:00</span></li><li>Mar y Jue<span>9:00</span></li></ul></div>
-<div class="slot"><h3>🌆 Tarde-noche</h3><ul><li>Lun y Mié<span>19:00</span></li><li>Mar y Jue<span>20:00</span></li></ul></div>
-<div class="slot"><h3>📅 Sabatino</h3><ul><li>Sábado<span>9:00–13:00</span></li><li>En línea<span>Flexible</span></li></ul></div>
+<div class="slot"><h3><svg class="i i-16" aria-hidden="true"><use href="#i-sun"/></svg> Mañana</h3><ul><li>Lun y Mié<span>7:00</span></li><li>Mar y Jue<span>9:00</span></li></ul></div>
+<div class="slot"><h3><svg class="i i-16" aria-hidden="true"><use href="#i-sunset"/></svg> Tarde-noche</h3><ul><li>Lun y Mié<span>19:00</span></li><li>Mar y Jue<span>20:00</span></li></ul></div>
+<div class="slot"><h3><svg class="i i-16" aria-hidden="true"><use href="#i-calendar"/></svg> Sabatino</h3><ul><li>Sábado<span>9:00–13:00</span></li><li>En línea<span>Flexible</span></li></ul></div>
 </div></div></section>
 
 <section id="opiniones" style="padding-top:0"><div class="wrap">
 <div class="sh"><small>Opiniones</small><h2>Historias de nuestros alumnos</h2></div>
 <div class="tst">
-<div class="t"><span class="lvl">A1 → B2 en 10 meses</span><p>“Conseguí trabajo en una empresa internacional gracias a mi inglés.”</p><b class="who"><img src="img/a1.jpg" alt="">Andrea L.</b></div>
+<div class="t"><span class="lvl">A1 <svg class="i i-16" aria-hidden="true"><use href="#i-arrow-right"/></svg> B2 en 10 meses</span><p>“Conseguí trabajo en una empresa internacional gracias a mi inglés.”</p><b class="who"><img src="img/a1.jpg" alt="">Andrea L.</b></div>
 <div class="t"><span class="lvl">Francés B1</span><p>“Las clases son tan dinámicas que se pasan volando.”</p><b class="who"><img src="img/a2.jpg" alt="">Miguel S.</b></div>
 <div class="t"><span class="lvl">Italiano A2</span><p>“Me fui de viaje a Italia y pude comunicarme sin problema.”</p><b class="who"><img src="img/a3.jpg" alt="">Daniela F.</b></div>
 </div></div></section>
@@ -152,44 +153,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <button class="btn">Reservar mi clase</button></form></div></section>
 
 <footer><div class="wrap"><span>© Academia Nova</span><span>Av. Universidad 900 · (55) 2222 3333</span></div></footer>
-<!-- kit:start — mejoras comunes (menú móvil, animaciones, WhatsApp). Cambia el número en KIT_WA. -->
+<!-- kit:start — shared enhancements (icons, mobile menu, scroll reveal, WhatsApp). Set the number in KIT_WA, then run tools/build.ps1. Icons used by this script: #i-message-circle -->
 <style>
+:root{
+  --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --i-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E");
+  --kit-wa:#1f9d55;
+}
 html,body{overflow-x:clip}
-.kit-rv{opacity:0;translate:0 32px;transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)!important}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+.i-16{width:16px;height:16px;vertical-align:-.2em}
+.i-24{width:24px;height:24px}
+.i-32{width:32px;height:32px;stroke-width:1.5}
+.i-em{width:.8em;height:.8em;vertical-align:-.05em;stroke-width:2}
+.i-row{display:inline-flex;gap:2px;vertical-align:middle}
+:where(a,button,summary,input,select,textarea):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.kit-rv{opacity:0;translate:0 18px;transition:opacity .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)!important}
 .kit-rv.kit-in{opacity:1;translate:0 0}
-.kit-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transition:transform .2s}
-.kit-wa:hover{transform:scale(1.08)}
-.kit-wa svg{width:30px;height:30px;fill:#fff}
-.kit-wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:kitPulse 2.4s infinite}
-@keyframes kitPulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.kit-wa{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;width:56px;height:56px;border-radius:50%;background:var(--kit-wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:transform .18s}
+.kit-wa:hover{transform:translateY(-2px)}
+.kit-wa:active{transform:scale(.96)}
+.kit-wa .i{width:26px;height:26px;stroke-width:1.75}
 .kit-burger{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;color:inherit;position:relative;z-index:102;padding:0;flex:none}
-.kit-burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:.3s;border-radius:2px}
+.kit-burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .2s,opacity .2s;border-radius:2px}
 .kit-open .kit-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .kit-open .kit-burger span:nth-child(2){opacity:0}
 .kit-open .kit-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.kit-menu{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:1.5rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;padding:24px}
-.kit-menu a{opacity:0;translate:0 12px;transition:.4s}
+.kit-menu{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;font-size:1.5rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;padding:24px}
+.kit-menu a{opacity:0;translate:0 10px;transition:opacity .2s,translate .2s;min-height:44px;display:inline-flex;align-items:center}
 .kit-open .kit-menu{opacity:1;pointer-events:auto}
 .kit-open .kit-menu a{opacity:1;translate:0 0}
 .kit-open{overflow:hidden}
 @media(max-width:860px){.kit-burger{display:block}}
 @media(max-width:560px){.kit-hide-sm{display:none!important}}
-@media(prefers-reduced-motion:reduce){.kit-rv{opacity:1;translate:none;transition:none!important}.kit-wa::after{animation:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.kit-rv{opacity:1;translate:none}}
 </style>
 <script>
 (() => {
-  const KIT_WA = "5210000000000"; // ← número de WhatsApp del negocio
+  const KIT_WA = "5210000000000"; // business WhatsApp number (country code, digits only)
   const d = document, b = d.body;
+  const icon = (name, cls = "") => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
-  // Botón flotante de WhatsApp
+  // Floating WhatsApp button
   const wa = d.createElement("a");
-  wa.className = "kit-wa"; wa.href = "https://wa.me/" + KIT_WA; wa.target = "_blank"; wa.rel = "noopener"; wa.ariaLabel = "WhatsApp";
-  wa.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+  wa.className = "kit-wa"; wa.href = "https://wa.me/" + KIT_WA; wa.target = "_blank"; wa.rel = "noopener";
+  wa.setAttribute("aria-label", "Escríbenos por WhatsApp");
+  wa.innerHTML = icon("message-circle");
   b.appendChild(wa);
 
-  // Menú móvil
+  // Mobile menu built from the header links
   const seen = new Set();
-  const links = [...d.querySelectorAll('header a[href^="#"], body > nav a[href^="#"]')].filter(a => {
+  const links = [...d.querySelectorAll('header a[href^="#"], body > nav a[href^="#"]')].filter((a) => {
     const h = a.getAttribute("href");
     if (h === "#" || a.matches(".btn, .logo, .logo *") || seen.has(h)) return false;
     seen.add(h); return true;
@@ -198,53 +212,57 @@ html,body{overflow-x:clip}
     const bar = links[0].closest(".wrap") || links[0].closest("header, nav");
     const cta = [...bar.querySelectorAll("a.btn")].pop();
     const st = getComputedStyle(b);
-    const menu = d.createElement("div");
-    menu.className = "kit-menu";
+    const menu = d.createElement("nav");
+    menu.className = "kit-menu"; menu.id = "kit-menu"; menu.setAttribute("aria-label", "Menú");
     menu.style.background = st.backgroundColor === "rgba(0, 0, 0, 0)" ? "#fff" : st.backgroundColor;
     menu.style.color = st.color;
-    links.forEach((a, i) => { const c = d.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; c.style.transitionDelay = (i * 50 + 80) + "ms"; menu.appendChild(c); });
-    if (cta) { const c = cta.cloneNode(true); c.style.transitionDelay = (links.length * 50 + 80) + "ms"; menu.appendChild(c); cta.classList.add("kit-hide-sm"); }
+    links.forEach((a, i) => { const c = d.createElement("a"); c.href = a.getAttribute("href"); c.textContent = a.textContent; c.style.transitionDelay = (i * 40 + 60) + "ms"; menu.appendChild(c); });
+    if (cta) { const c = cta.cloneNode(true); c.style.transitionDelay = (links.length * 40 + 60) + "ms"; menu.appendChild(c); cta.classList.add("kit-hide-sm"); }
     const btn = d.createElement("button");
-    btn.className = "kit-burger"; btn.ariaLabel = "Abrir menú";
+    btn.className = "kit-burger"; btn.type = "button";
+    btn.setAttribute("aria-label", "Abrir menú"); btn.setAttribute("aria-controls", "kit-menu"); btn.setAttribute("aria-expanded", "false");
     btn.innerHTML = "<span></span><span></span><span></span>";
     bar.appendChild(btn);
     b.appendChild(menu);
-    const toggle = (on) => { b.classList.toggle("kit-open", on); btn.style.color = on ? st.color : ""; btn.style.position = on ? "fixed" : ""; btn.style.right = on ? "20px" : ""; btn.style.top = on ? "20px" : ""; };
+    const toggle = (on) => {
+      b.classList.toggle("kit-open", on);
+      btn.setAttribute("aria-expanded", String(on)); btn.setAttribute("aria-label", on ? "Cerrar menú" : "Abrir menú");
+      Object.assign(btn.style, on ? { color: st.color, position: "fixed", right: "16px", top: "16px" } : { color: "", position: "", right: "", top: "" });
+    };
     btn.addEventListener("click", () => toggle(!b.classList.contains("kit-open")));
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+    d.addEventListener("keydown", (e) => { if (e.key === "Escape" && b.classList.contains("kit-open")) { toggle(false); btn.focus(); } });
   }
 
-  // Animaciones al hacer scroll (solo lo que está fuera de la pantalla al cargar)
-  if (!("IntersectionObserver" in window)) return;
+  // Scroll reveal (only for content below the fold on load)
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const targets = [];
   d.querySelectorAll("section *").forEach((el) => {
     const p = el.parentElement;
-    if (el.closest("form, .kit-menu, table, svg") || el.parentElement.closest("[data-kit]")) return;
+    if (el.closest("form, .kit-menu, table, svg") || p.closest("[data-kit]")) return;
     if (getComputedStyle(p).display.includes("grid") && p.children.length > 1) { el.dataset.kit = ""; targets.push(el); }
   });
   d.querySelectorAll("section .wrap > *").forEach((el) => {
     if (el.closest("[data-kit]") || el.querySelector("[data-kit]")) return;
     el.dataset.kit = ""; targets.push(el);
   });
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("kit-in"); io.unobserve(e.target);
-    setTimeout(() => { e.target.classList.remove("kit-rv", "kit-in"); e.target.style.transitionDelay = ""; }, 1600);
-  }), { rootMargin: "0px 0px -8% 0px" });
+  const reveal = (el) => {
+    el.classList.add("kit-in"); io.unobserve(el);
+    setTimeout(() => { el.classList.remove("kit-rv", "kit-in"); el.style.transitionDelay = ""; }, 1200);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && reveal(e.target)), { rootMargin: "0px 0px -8% 0px" });
   const pending = [];
   targets.forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
     const sib = [...el.parentElement.children].filter((s) => s.hasAttribute("data-kit"));
-    el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 90 + "ms";
+    el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 70 + "ms";
     el.classList.add("kit-rv"); io.observe(el); pending.push(el);
   });
-  // Respaldo: si el observador no se dispara (saltos con #ancla, iframes), revisa al hacer scroll
+  // Fallback for anchor jumps / iframes where the observer may not fire
   let tick = 0;
   const check = () => { tick = 0; pending.forEach((el) => {
-    if (el.classList.contains("kit-rv") && !el.classList.contains("kit-in") && el.getBoundingClientRect().top < innerHeight) {
-      el.classList.add("kit-in"); io.unobserve(el);
-      setTimeout(() => { el.classList.remove("kit-rv", "kit-in"); el.style.transitionDelay = ""; }, 1600);
-    } }); };
+    if (el.classList.contains("kit-rv") && !el.classList.contains("kit-in") && el.getBoundingClientRect().top < innerHeight) reveal(el);
+  }); };
   addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(check); }, { passive: true });
   addEventListener("hashchange", () => setTimeout(check, 50));
   setTimeout(check, 400);
