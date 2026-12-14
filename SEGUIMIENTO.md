@@ -40,8 +40,8 @@ templates/<id>/index.html  Cada plantilla, autocontenida
 | 14 | academia-nova | Educación | Moderno, Divertido | Profesional | ✅ |
 
 ## Pendiente de configurar (tú)
-- [ ] `data/templates.js`: número de WhatsApp real (`whatsapp`), correo, nombre de marca
-- [ ] `assets/template-kit.html`: número de WhatsApp del botón flotante de las plantillas (`KIT_WA`) y luego correr `tools/build.ps1`
+- [x] `data/templates.js`: WhatsApp (+507 6202-7837), correo y marca (jpages)
+- [x] `assets/template-kit.html`: número de WhatsApp del botón flotante de las plantillas (`KIT_WA`) y luego correr `tools/build.ps1`
 - [ ] Ajustar precios y entregables de cada plan
 
 ## Fotos y kit común

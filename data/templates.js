@@ -5,8 +5,8 @@
 window.SHOWCASE_CONFIG = {
   brand: "jpages",
   tagline: "Landing pages profesionales listas para tu negocio",
-  whatsapp: "5210000000000",           // número con código de país, sin + ni espacios
-  email: "hola@tudominio.com",
+  whatsapp: "50762027837",           // número con código de país, sin + ni espacios
+  email: "jonathan.p.laboral@gmail.com",
   currency: "USD",
   tiers: {
     basico: {
